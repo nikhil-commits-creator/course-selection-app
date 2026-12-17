@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PathPlanner — 4-Year High School Course Planner (Unofficial)</title>
 <meta name="description" content="Unofficial student project: build a 4-year high school course plan from a short survey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--r:18px;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif}
+:root{--r:16px;--font:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:'Bricolage Grotesque','Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 [data-theme=midnight]{--bg:#0a0b14;--bg2:#12142a;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--text:#eef0ff;--muted:#9aa0c7;--accent:#7c5cff;--accent2:#22d3ee;--border:rgba(255,255,255,.12);--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.45)}
 [data-theme=daylight]{--bg:#f4f6ff;--bg2:#e6ebff;--panel:rgba(255,255,255,.75);--panel2:#ffffff;--text:#151a3a;--muted:#5d6590;--accent:#4f46e5;--accent2:#0ea5e9;--border:rgba(20,30,90,.12);--good:#059669;--warn:#d97706;--bad:#e11d48;--shadow:0 20px 50px rgba(40,50,120,.15)}
 [data-theme=sunset]{--bg:#150a14;--bg2:#2a1020;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--text:#fff1ec;--muted:#d1a3a8;--accent:#ff6b4a;--accent2:#ffb347;--border:rgba(255,200,180,.16);--good:#4ade80;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -28,7 +30,7 @@ a{color:var(--accent2)}button,input,select,textarea{font:inherit;color:inherit}
 @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .top{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--border)}
 .top-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text);font-size:1.15rem}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text);font-size:1.15rem}
 .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 55%,transparent)}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;transition:.2s}
@@ -37,7 +39,7 @@ nav a:hover{color:var(--text);background:var(--panel)}nav a.on{color:var(--text)
 .role button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700;font-size:.82rem}
 .role button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
 main{max-width:1280px;margin:auto;padding:28px 20px 90px;animation:rise .5s both}
-h1,h2,h3{letter-spacing:-.03em;line-height:1.1;margin:0 0 .4em}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05;margin:0 0 .4em}
 h1{font-size:clamp(2.2rem,5vw,4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.1rem}
 .grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .muted{color:var(--muted)}.small{font-size:.85rem}
@@ -111,19 +113,23 @@ label.f{display:block;font-weight:700;font-size:.85rem;margin:14px 0 6px;color:v
 .switch{position:relative;width:46px;height:26px;background:var(--panel2);border-radius:99px;border:1px solid var(--border);cursor:pointer;flex:none}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
 .switch.on{background:var(--accent)}.switch.on::after{left:22px;background:#fff}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:18px}
+.feat{background:var(--bg);padding:22px 22px 24px}
+.feat h3{margin:0 0 6px}
+.feat h3::after{content:"";display:block;width:32px;height:3px;border-radius:3px;margin-top:9px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+@media(max-width:700px){.features{grid-template-columns:1fr}}
 footer{max-width:1280px;margin:auto;padding:20px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border)}
 .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
 :focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 @media print{.top,footer,.aurora,.noprint,#toasts{display:none!important}body{background:#fff;color:#000}.card,.item{box-shadow:none;background:#fff;border-color:#999;color:#000}.muted{color:#444}main{padding:0}}
 </style>
 </head>
-<body data-theme="midnight">
+<body data-theme="sunset">
 <a class="skip" href="#app">Skip to content</a>
 <div class="aurora"><i></i><i></i><i></i></div>
 <header class="top"><div class="top-in">
   <a class="brand" href="#/"><span class="logo">◆</span>PathPlanner</a>
   <nav id="nav" aria-label="Main"></nav>
-  <div class="role" id="role" role="group" aria-label="Portal view"></div>
 </div></header>
 <main id="app" tabindex="-1"></main>
 <footer>
@@ -281,11 +287,10 @@ const KEY='pathplanner.v1';
 const defaults=()=>({
   profile:{name:'',grade:9,interests:[],gpaPriority:3,rigor:2,lote:'SPA',athletics:false,lvhs:false,periods:7,previous:[]},
   plan:{ms:[],9:[],10:[],11:[],12:[]},generated:false,
-  settings:{theme:'midnight',density:'cozy',motion:'on',expected:'A',apiMode:(window.PATHPLANNER_API?'remote':'local'),apiBase:window.PATHPLANNER_API||'/api'},
-  role:'student',bookmarks:[],tasks:{},
-  parent:{linkCode:null,linked:false,comments:[],approved:false}
+  settings:{theme:'sunset',density:'cozy',motion:'on',expected:'A',apiMode:(window.PATHPLANNER_API?'remote':'local'),apiBase:window.PATHPLANNER_API||'/api'},
+  bookmarks:[],tasks:{}
 });
-let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x){const d=defaults();return {...d,...x,profile:{...d.profile,...x.profile},settings:{...d.settings,...x.settings},parent:{...d.parent,...x.parent}}}}catch(e){}return defaults()})();
+let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x){const d=defaults();return {...d,...x,profile:{...d.profile,...x.profile},settings:{...d.settings,...x.settings}}}}catch(e){}return defaults()})();
 let saveT;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>API.savePlan(),600)};
 
 /* ---------- API adapter ----------
@@ -305,15 +310,10 @@ const API={
     if(cfg)CONFIG={...CONFIG,...cfg};
     if(cs?.courses?.length){COURSES=cs.courses;reindex()}
     if(ar?.articles?.length)ARTICLES=ar.articles;
-    if(me?.profile){S.profile={...S.profile,...me.profile};if(me.plan)S.plan=me.plan;S.generated=!!me.generated;if(me.parent)S.parent={...S.parent,...me.parent}}
+    if(me?.profile){S.profile={...S.profile,...me.profile};if(me.plan)S.plan=me.plan;S.generated=!!me.generated}
   },
   savePlan(){return this.req('PUT','/plan',{profile:S.profile,plan:S.plan,generated:S.generated})},
   generate(){return this.req('POST','/plan/generate',{profile:S.profile})},   // optional: server-side generator
-  createLink(){return this.req('POST','/parent/link-code')},
-  redeemLink(code){return this.req('POST','/parent/link',{code})},
-  getParentView(){return this.req('GET','/parent/plan')},
-  postComment(text){return this.req('POST','/parent/comments',{text})},
-  approve(v){return this.req('PUT','/parent/approval',{approved:v})},
   deleteMyData(){return this.req('DELETE','/me')}
 };
 
@@ -444,27 +444,36 @@ const THEMES=[['midnight','Midnight'],['daylight','Daylight'],['sunset','Sunset'
 const V={};
 V.home=()=>{
   const prog=reqProgress();const days=Math.max(0,Math.ceil((new Date(CONFIG.launchDate)-new Date())/864e5));
+  const feats=[
+   ['Smart survey','Five questions about your grade, interests, GPA goals and how hard you want to push. That is all it needs to draft a plan.'],
+   ['Searchable catalog','Every course, filtered by level, subject, grade, LVHS availability and difficulty.'],
+   ['Drag-and-drop planner','Move classes between years. Prerequisites, credits and a weighted GPA estimate update as you go.'],
+   ['Requirement tracker','See the credits counted toward each graduation requirement, and what is still open.'],
+   ['Six themes','From calm daylight to high-contrast. Turn motion down if the background is too lively.'],
+   ['Print and export','One clean page for your counselor meeting, or the whole plan as JSON.'],
+  ];
   return `
   <section class="hero">
    <div>
-    <span class="pill"><span class="dot"></span> Free · Unofficial · Student-built</span>
-    <h1 style="margin-top:16px">Plan all <span class="grad">four years</span> in five minutes.</h1>
-    <p class="muted" style="font-size:1.15rem;max-width:34em">Answer a short survey about your grade, interests, GPA goals and how hard you want to push. Get a smart first draft of your 4-year plan — then drag, swap and tweak until it’s yours.</p>
-    <div class="row" style="margin-top:22px">
-      <a class="btn pri" href="#/survey">${S.generated?'Retake survey':'Start the survey'} →</a>
+    <span class="pill"><span class="dot"></span> An unofficial student project</span>
+    <h1 style="margin-top:16px">Build your <span class="grad">four-year</span> high school plan.</h1>
+    <p class="muted" style="font-size:1.12rem;max-width:34em">Answer a few questions about your grade, your interests and how hard you want to push. Get a first draft of all four years, then drag, swap and tweak until it fits.</p>
+    <div class="row" style="margin-top:24px">
+      <a class="btn pri" href="#/survey">${S.generated?'Retake the survey':'Start the survey'}</a>
       <a class="btn" href="#/catalog">Browse courses</a>
-      ${S.generated?'<a class="btn" href="#/planner">Open my plan</a>':''}
+      ${S.generated?'<a class="btn ghost" href="#/planner">Open my plan</a>':''}
     </div>
-    <div class="row muted small" style="margin-top:22px;gap:22px"><span>⏱ ~5 min</span><span>🔒 Stored on your device by default</span><span>🚀 Launching in ${days} days</span></div>
+    <p class="muted small" style="margin-top:22px;max-width:40em">Takes about five minutes. Your plan stays on this device until you connect it to a backend. Launching February 2, 2027${days?`, ${days} days from now`:''}.</p>
    </div>
    <div class="stack" aria-hidden="true">
-     <div class="mc"><span class="badge lv-AP">AP</span> <b>AP Biology</b><div class="muted small">Lab-based · Exam-prep</div><div class="bar" style="margin-top:10px"><i style="width:82%"></i></div></div>
-     <div class="mc"><span class="badge lv-KAP">KAP</span> <b>Algebra II KAP</b><div class="muted small">Heavy math · Grade 10/11</div><div class="bar" style="margin-top:10px"><i style="width:56%"></i></div></div>
-     <div class="mc"><span class="badge lv-Dual">Dual Credit</span> <b>Government (Dual)</b><div class="muted small">College credit · Grade 12</div><div class="bar" style="margin-top:10px"><i style="width:34%"></i></div></div>
+     <div class="mc"><div class="row" style="gap:8px">${lvBadge('AP')}<span class="tag">Science</span></div><b style="font-size:1.05rem">AP Biology</b><div class="muted small">Grade 11 · Lab-based</div></div>
+     <div class="mc"><div class="row" style="gap:8px">${lvBadge('KAP')}<span class="tag">Math</span></div><b style="font-size:1.05rem">Algebra II KAP</b><div class="muted small">Grade 10 · Heavy math</div></div>
+     <div class="mc"><div class="row" style="gap:8px">${lvBadge('Dual')}<span class="tag">Social Studies</span></div><b style="font-size:1.05rem">Government, Dual Credit</b><div class="muted small">Grade 12 · College credit</div></div>
    </div>
   </section>
-  <section class="grid g3" style="margin-top:30px">
-   ${[['🧭','Smart survey','Grade, interests, GPA priority and rigor shape every pick.'],['📚','Searchable catalog','Filter by level, subject, grade, LVHS availability and difficulty tags.'],['🧩','Drag-and-drop planner','Prerequisite checks, credit tracking and a live GPA estimate.'],['👨‍👩‍👧','Parent portal','A read-only view with comments and approval. No account sharing.'],['🎨','Themes','Six themes including high-contrast and a calm light mode.'],['🖨️','Print / export','One clean page to bring to your counselor meeting.']].map(([i,t,d])=>`<div class="card"><div class="big">${i}</div><h3>${t}</h3><p class="muted small" style="margin:0">${d}</p></div>`).join('')}
+  <section style="margin-top:46px">
+   <h2>What it does</h2>
+   <div class="features">${feats.map(([t,d])=>`<div class="feat"><h3>${t}</h3><p class="muted small" style="margin:0">${d}</p></div>`).join('')}</div>
   </section>
   ${S.generated?`<section class="card" style="margin-top:22px"><div class="row"><div class="ring" style="--p:${Math.min(100,prog.total/prog.need*100)}"><div>${fmt(prog.total)}<small class="muted">/${prog.need}</small></div></div><div class="sp"><h3>Welcome back${S.profile.name?', '+esc(S.profile.name):''}</h3><p class="muted">Your plan has ${fmt(prog.total)} of ${prog.need} planned credits and a projected GPA of ${gpa().toFixed(2)}.</p><a class="btn pri sm" href="#/planner">Continue editing</a></div></div></section>`:''}`;
 };
@@ -491,12 +500,12 @@ V.survey=()=>{
     <div><label class="f">…or type a custom course</label><input id="pvn" type="text" placeholder="e.g. Pre-AP Art" maxlength="60"></div>
     <div><label class="f">When did you take it?</label><select id="pvy"><option value="ms">Middle school</option>${YEARS.map(y=>`<option value="${y}">Grade ${y}</option>`).join('')}</select></div>
     <div><label class="f">Final grade (optional)</label><select id="pvl"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div></div>
-    <button class="btn" style="margin-top:14px" data-act="sv-prev-add">＋ Add course</button>
+    <button class="btn" style="margin-top:14px" data-act="sv-prev-add">Add course</button>
     <div style="margin-top:16px">${p.previous.length?`<table class="tbl"><tr><th>Course</th><th>When</th><th>Grade</th><th></th></tr>${p.previous.map((x,i)=>`<tr><td>${esc(x.cid?byId[x.cid]?.name:x.name)}</td><td>${x.year==='ms'?'Middle school':'Gr '+x.year}</td><td>${x.letter||'—'}</td><td><button class="x" data-act="sv-prev-del" data-i="${i}" aria-label="Remove">✕</button></td></tr>`).join('')}</table>`:'<div class="muted small">Nothing added yet.</div>'}</div>`;
   if(sv.step===5)body=`<h2>Ready to build your plan</h2><div class="grid g2"><div class="card"><h3>Summary</h3><table class="tbl"><tr><td class="muted">Name</td><td>${esc(p.name)||'—'}</td></tr><tr><td class="muted">Grade</td><td>${p.grade}</td></tr><tr><td class="muted">Interests</td><td>${p.interests.map(esc).join(', ')||'—'}</td></tr><tr><td class="muted">GPA priority</td><td>${p.gpaPriority}/5</td></tr><tr><td class="muted">Rigor</td><td>${['','Foundation','Balanced','Challenging','Maximum'][p.rigor]}</td></tr><tr><td class="muted">Periods</td><td>${p.periods}</td></tr><tr><td class="muted">Previous classes</td><td>${p.previous.length}</td></tr></table></div>
     <div class="card"><h3>What happens next</h3><p class="muted">We’ll draft all four years — core sequences, graduation requirements and electives that match what you picked. You can then edit anything. <b>It’s a starting point, not an official plan.</b></p>${S.generated?'<div class="alert">This replaces your current plan.</div>':''}</div></div>`;
   return `<div class="card" style="max-width:860px;margin:auto">${head}<div style="margin-top:14px;animation:rise .35s both" id="svbody">${body}</div>
-   <div class="row" style="margin-top:26px"><button class="btn" data-act="sv-back" ${sv.step===0?'disabled':''}>← Back</button><span class="sp"></span>${sv.step<n-1?`<button class="btn pri" data-act="sv-next">Next →</button>`:`<button class="btn pri" data-act="sv-gen">✨ Generate my plan</button>`}</div></div>`;
+   <div class="row" style="margin-top:26px"><button class="btn" data-act="sv-back" ${sv.step===0?'disabled':''}>Back</button><span class="sp"></span>${sv.step<n-1?`<button class="btn pri" data-act="sv-next">Next</button>`:`<button class="btn pri" data-act="sv-gen">Generate my plan</button>`}</div></div>`;
 };
 
 /* Catalog */
@@ -516,7 +525,7 @@ const courseCard=(x,pick)=>{const inPlan=allItems().some(i=>i.cid===x.id);return
   <h3>${esc(x.name)}</h3>
   <div class="muted small">Grade ${x.grades.join(', ')} · ${fmt(x.credit)} credit${x.credit===1?'':'s'}</div>
   ${x.difficulty.length?`<div class="row" style="gap:6px">${x.difficulty.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
-  <div class="row" style="margin-top:auto"><button class="btn sm" data-act="detail" data-id="${x.id}">Details</button><button class="btn sm ${inPlan?'':'pri'}" data-act="addto" data-id="${x.id}" ${pick?`data-year="${pick}"`:''}>${inPlan?'In plan ✓':'＋ Add'}</button></div></article>`};
+  <div class="row" style="margin-top:auto"><button class="btn sm" data-act="detail" data-id="${x.id}">Details</button><button class="btn sm ${inPlan?'':'pri'}" data-act="addto" data-id="${x.id}" ${pick?`data-year="${pick}"`:''}>${inPlan?'In plan':'Add'}</button></div></article>`};
 V.catalog=()=>`<h2>Course catalog</h2><p class="muted">Sample data — confirm everything with the official course guide.</p>
  <div class="layout"><aside class="card side" aria-label="Filters">
   <label class="f" for="fq" style="margin-top:0">Search</label><input id="fq" type="search" placeholder="Name, topic, interest…" value="${esc(F.q)}">
@@ -532,26 +541,26 @@ function paintCatalog(){const l=filterCourses();const el=$('#clist');if(!el)retu
 
 /* Planner */
 V.planner=()=>{
-  if(!S.generated&&!allItems().length)return `<div class="card" style="text-align:center;max-width:620px;margin:40px auto"><div class="big">🧩</div><h2>No plan yet</h2><p class="muted">Take the 5-minute survey to generate a first draft, or build one from scratch in the catalog.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#/survey">Take the survey</a><button class="btn" data-act="blank">Start blank</button></div></div>`;
+  if(!S.generated&&!allItems().length)return `<div class="card" style="text-align:center;max-width:620px;margin:40px auto"><h2>No plan yet</h2><p class="muted">Take the 5-minute survey to generate a first draft, or build one from scratch in the catalog.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#/survey">Take the survey</a><button class="btn" data-act="blank">Start blank</button></div></div>`;
   const prog=reqProgress(),warns=validate(),g=gpa(),r=rigorScore();
-  const readonly=S.role==='parent';
+  const readonly=false;
   const cols=(S.plan.ms.length?['ms']:[]).concat(YEARS);
-  return `<div class="row noprint" style="margin-bottom:14px"><div><h2 style="margin:0">${S.profile.name?esc(S.profile.name)+'’s ':''}4-year plan</h2><div class="muted small">${readonly?'Read-only parent view':'Drag classes between years · click ✕ to remove'}</div></div><span class="sp"></span>${readonly?'':`<button class="btn sm" data-act="regen">↻ Regenerate</button>`}<button class="btn sm" data-act="print">🖨 Print</button><button class="btn sm" data-act="copyjson">⧉ Export JSON</button></div>
+  return `<div class="row noprint" style="margin-bottom:14px"><div><h2 style="margin:0">${S.profile.name?esc(S.profile.name)+'’s ':''}four-year plan</h2><div class="muted small">Drag classes between years, or remove one with ✕.</div></div><span class="sp"></span><button class="btn sm" data-act="regen">Regenerate</button><button class="btn sm" data-act="print">Print</button><button class="btn sm" data-act="copyjson">Export JSON</button></div>
   <div class="grid g4" style="margin-bottom:16px">
    <div class="card row"><div class="ring" style="--p:${Math.min(100,prog.total/prog.need*100)}"><div>${fmt(prog.total)}<small class="muted">/${prog.need}</small></div></div><div><b>Credits</b><div class="muted small">${fmt(prog.elec)} elective</div></div></div>
    <div class="card"><div class="muted small">Projected GPA (weighted)</div><div class="big grad">${g.toFixed(2)}</div><div class="muted small">if you earn mostly ${S.settings.expected}s</div></div>
    <div class="card"><div class="muted small">Rigor meter</div><div class="big">${r}<small class="muted">/100</small></div><div class="bar"><i style="width:${r}%"></i></div></div>
-   <div class="card"><div class="muted small">Plan health</div><div class="big">${warns.filter(w=>w.lvl==='bad').length?'⚠️':warns.filter(w=>w.lvl==='warn').length?'🟡':'✅'}</div><div class="muted small">${warns.filter(w=>w.lvl!=='info').length} issue(s)</div></div>
+   <div class="card"><div class="muted small">Plan health</div><div style="font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:${warns.some(w=>w.lvl==='bad')?'var(--bad)':warns.some(w=>w.lvl==='warn')?'var(--warn)':'var(--good)'}">${warns.some(w=>w.lvl==='bad')?'Needs fixes':warns.some(w=>w.lvl==='warn')?'Review':'On track'}</div><div class="muted small">${warns.filter(w=>w.lvl!=='info').length} to check</div></div>
   </div>
   <div class="years">${cols.map(y=>{const items=S.plan[y]||[];const cr=credits(items);const cur=y===S.profile.grade;
    return `<section class="card year ${cur?'cur':''}" data-year="${y}" aria-label="${y==='ms'?'Middle school':'Grade '+y}"><div class="row"><h3 style="margin:0">${y==='ms'?'Middle school':'Grade '+y}</h3>${cur?'<span class="tag">current</span>':''}<span class="sp"></span><span class="muted small">${fmt(cr)} cr · ${items.length}${y!=='ms'?'/'+S.profile.periods:''}</span></div>
    ${items.map((it,i)=>{const co=itemCourse(it);const w=warns.find(w=>w.id===co.id&&w.year===y&&w.lvl!=='info');
-     return `<div class="item ${it.taken?'taken':''} ${w?'warn':''}" ${it.taken||readonly?'':'draggable="true"'} data-y="${y}" data-i="${i}" title="${w?esc(w.msg):''}">${lvBadge(co.level)}<div class="n">${esc(co.name)}${it.taken?`<div class="muted small">taken${it.letter?' · '+it.letter:''}</div>`:''}${w?`<div class="small" style="color:var(--warn)">⚠ ${esc(w.msg)}</div>`:''}</div>${readonly?'':`<button class="x" data-act="rm" data-y="${y}" data-i="${i}" aria-label="Remove ${esc(co.name)}">✕</button>`}</div>`}).join('')}
-   ${readonly||y==='ms'?'':`<button class="btn sm ghost" data-act="pick-year" data-y="${y}" style="margin-top:auto">＋ Add a class</button>`}</section>`}).join('')}</div>
+     return `<div class="item ${it.taken?'taken':''} ${w?'warn':''}" ${it.taken||readonly?'':'draggable="true"'} data-y="${y}" data-i="${i}" title="${w?esc(w.msg):''}">${lvBadge(co.level)}<div class="n">${esc(co.name)}${it.taken?`<div class="muted small">taken${it.letter?' · '+it.letter:''}</div>`:''}${w?`<div class="small" style="color:var(--warn)">${esc(w.msg)}</div>`:''}</div>${readonly?'':`<button class="x" data-act="rm" data-y="${y}" data-i="${i}" aria-label="Remove ${esc(co.name)}">✕</button>`}</div>`}).join('')}
+   ${readonly||y==='ms'?'':`<button class="btn sm ghost" data-act="pick-year" data-y="${y}" style="margin-top:auto">Add a class</button>`}</section>`}).join('')}</div>
   <div class="grid g2" style="margin-top:16px">
    <section class="card"><h3>Graduation progress <span class="muted small">(placeholder rules — verify)</span></h3>${prog.rows.map(r=>`<div style="margin:10px 0"><div class="row small"><b>${esc(r.label)}</b><span class="sp"></span><span class="muted">${fmt(Math.min(r.have,r.need))}/${fmt(r.need)}</span></div><div class="bar ${r.have>=r.need?'ok':''}"><i style="width:${Math.min(100,r.have/r.need*100)}%"></i></div></div>`).join('')}
     <div style="margin:10px 0"><div class="row small"><b>Electives</b><span class="sp"></span><span class="muted">${fmt(prog.elec)}</span></div></div></section>
-   <section class="card"><h3>Things to check</h3><div class="grid" style="gap:8px">${warns.length?warns.slice(0,14).map(w=>`<div class="alert ${w.lvl==='bad'?'bad':''}">${w.lvl==='bad'?'⛔':w.lvl==='warn'?'⚠️':'ℹ️'} ${esc(w.msg)}</div>`).join(''):'<div class="alert good">Looks great — no issues found. 🎉</div>'}</div></section></div>`;
+   <section class="card"><h3>Things to check</h3><div class="grid" style="gap:8px">${warns.length?warns.slice(0,14).map(w=>`<div class="alert ${w.lvl==='bad'?'bad':''}">${esc(w.msg)}</div>`).join(''):'<div class="alert good">Looks good — no issues found.</div>'}</div></section></div>`;
 };
 function pickerHtml(y){
   const l=COURSES.filter(x=>x.grades.includes(+y));
@@ -561,21 +570,19 @@ const pickerList=(y,q)=>COURSES.filter(x=>x.grades.includes(+y)&&(!q||(x.name+x.
 
 /* Portal */
 V.portal=()=>{
-  const parent=S.role==='parent';
-  const tasks=[['survey','Complete the survey',S.generated],['review','Review your plan',S.tasks.review],['print','Print or export your plan',S.tasks.print],['parent','Share with a parent / guardian',S.parent.linked],['approved','Get parent approval',S.parent.approved],['counselor','Meet your counselor to confirm',S.tasks.counselor]];
-  if(!parent)return `<h2>Student portal</h2><div class="grid g2">
-   <section class="card"><h3>Your checklist</h3>${tasks.map(([k,t,d])=>`<label class="row" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer"><input type="checkbox" data-act="task" data-k="${k}" ${d?'checked':''} ${['survey','parent','approved'].includes(k)?'disabled':''}> <span style="${d?'text-decoration:line-through;opacity:.6':''}">${t}</span></label>`).join('')}
-    <div class="bar" style="margin-top:14px"><i style="width:${tasks.filter(t=>t[2]).length/tasks.length*100}%"></i></div></section>
-   <section class="card"><h3>Link a parent / guardian</h3>${S.parent.linked?'<div class="alert good">Linked. Switch to <b>Parent</b> view (top right) to preview what they see.</div>':`<p class="muted small">Generate a one-time code and give it to your parent. They enter it in the Parent view. They only get <b>read-only</b> access to your plan.</p>${S.parent.linkCode?`<div class="big grad" style="letter-spacing:.2em">${S.parent.linkCode}</div><div class="muted small">Expires in 24 hours.</div>`:'<button class="btn pri" data-act="mklink">Generate link code</button>'}`}
-   </section>
-   <section class="card"><h3>Comments from your parent</h3>${S.parent.comments.length?S.parent.comments.map(c=>`<div class="alert" style="margin:6px 0">💬 ${esc(c.text)} <span class="muted small">· ${new Date(c.at).toLocaleDateString()}</span></div>`).join(''):'<div class="muted">No comments yet.</div>'}</section>
-   <section class="card"><h3>Key dates</h3><p class="muted small">Course request deadlines vary by school. Check your campus counselor’s calendar.</p><table class="tbl"><tr><td>Course requests open</td><td class="muted">— (add your campus date)</td></tr><tr><td>Schedule change window</td><td class="muted">— (add your campus date)</td></tr></table></section></div>`;
-  return `<h2>Parent portal</h2>${!S.parent.linked?`<div class="card" style="max-width:520px"><h3>Enter your student’s link code</h3><div class="row"><input id="lc" type="text" maxlength="8" placeholder="e.g. K7M2QX" style="text-transform:uppercase;letter-spacing:.2em"><button class="btn pri" data-act="redeem">Link</button></div><p class="muted small">Ask your student to generate a code under Student portal → Link a parent.</p></div>`:`<div class="grid g2"><section class="card"><h3>Overview</h3><table class="tbl"><tr><td class="muted">Student</td><td>${esc(S.profile.name)||'—'}</td></tr><tr><td class="muted">Grade</td><td>${S.profile.grade}</td></tr><tr><td class="muted">Planned credits</td><td>${fmt(reqProgress().total)}/${CONFIG.totalCredits}</td></tr><tr><td class="muted">Projected GPA</td><td>${gpa().toFixed(2)}</td></tr><tr><td class="muted">Rigor</td><td>${rigorScore()}/100</td></tr></table><a class="btn pri sm" href="#/planner" style="margin-top:12px">View full plan</a></section>
-   <section class="card"><h3>Approval</h3><div class="row"><div class="switch ${S.parent.approved?'on':''}" data-act="approve" role="switch" tabindex="0" aria-checked="${S.parent.approved}"></div><b>${S.parent.approved?'You approved this plan':'Approve this plan'}</b></div><label class="f">Leave a comment</label><textarea id="pc" rows="3" maxlength="400" placeholder="Questions, concerns, ideas…"></textarea><button class="btn sm" style="margin-top:10px" data-act="comment">Send comment</button>
-   ${S.parent.comments.map(c=>`<div class="alert" style="margin:8px 0">${esc(c.text)}</div>`).join('')}</section></div>`}`;
+  const tasks=[['survey','Finish the survey',S.generated],['review','Review your plan',S.tasks.review],['print','Print or export your plan',S.tasks.print],['counselor','Meet your counselor to confirm',S.tasks.counselor]];
+  const doneN=tasks.filter(t=>t[2]).length;
+  return `<h2>Your checklist</h2><p class="muted">A few steps to go from a draft to a plan you can actually use.</p>
+  <div class="grid g2">
+   <section class="card"><h3>Steps</h3>${tasks.map(([k,t,d])=>`<label class="row" style="padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer"><input type="checkbox" data-act="task" data-k="${k}" ${d?'checked':''} ${k==='survey'?'disabled':''}> <span style="${d?'opacity:.55':''}">${t}</span></label>`).join('')}
+    <div class="row" style="margin-top:16px"><div class="bar sp"><i style="width:${doneN/tasks.length*100}%"></i></div><span class="muted small">${doneN}/${tasks.length}</span></div></section>
+   <div class="grid" style="gap:16px;align-content:start">
+    <section class="card"><h3>Your plan at a glance</h3>${S.generated?`<table class="tbl"><tr><td class="muted">Grade</td><td>${S.profile.grade}</td></tr><tr><td class="muted">Planned credits</td><td>${fmt(reqProgress().total)}/${CONFIG.totalCredits}</td></tr><tr><td class="muted">Projected GPA</td><td>${gpa().toFixed(2)}</td></tr><tr><td class="muted">Rigor</td><td>${rigorScore()}/100</td></tr></table><a class="btn pri sm" href="#/planner" style="margin-top:12px">Open planner</a>`:'<p class="muted">Take the survey to generate your first draft.</p><a class="btn pri sm" href="#/survey">Start the survey</a>'}</section>
+    <section class="card"><h3>Key dates</h3><p class="muted small">Course-request windows vary by campus. Add yours so they live in one place.</p><table class="tbl"><tr><td>Course requests open</td><td class="muted">add your date</td></tr><tr><td>Schedule-change window</td><td class="muted">add your date</td></tr></table></section>
+   </div></div>`;
 };
 
-V.advice=()=>`<h2>Advice</h2><p class="muted">Short, practical reads. Not official guidance.</p><div class="grid g3">${ARTICLES.map(a=>`<article class="card course"><span class="tag" style="align-self:flex-start">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><div class="muted small">${a.read} min read</div><button class="btn sm" style="margin-top:auto;align-self:flex-start" data-act="article" data-id="${a.id}">Read →</button></article>`).join('')}</div>`;
+V.advice=()=>`<h2>Advice</h2><p class="muted">Short, practical reads. Not official guidance.</p><div class="grid g3">${ARTICLES.map(a=>`<article class="card course"><span class="tag" style="align-self:flex-start">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><div class="muted small">${a.read} min read</div><button class="btn sm" style="margin-top:auto;align-self:flex-start" data-act="article" data-id="${a.id}">Read</button></article>`).join('')}</div>`;
 
 V.settings=()=>`<h2>Settings</h2><div class="grid g2">
  <section class="card"><h3>Theme</h3><div class="row">${THEMES.map(([k,l])=>`<div style="text-align:center"><div class="sw ${S.settings.theme===k?'on':''}" data-act="theme" data-v="${k}" tabindex="0" role="button" aria-label="${l}" style="background:linear-gradient(135deg,${{midnight:'#7c5cff,#0a0b14',daylight:'#4f46e5,#f4f6ff',sunset:'#ff6b4a,#150a14',forest:'#2dd47a,#08130f',ocean:'#2aa7ff,#06141f',contrast:'#ffe600,#000'}[k]})"></div><div class="small muted">${l}</div></div>`).join('')}</div>
@@ -591,7 +598,6 @@ function route(){
   const r=(location.hash.replace(/^#\/?/,'')||'').split('?')[0];
   const cur=ROUTES.find(x=>x[0]===r)||ROUTES[0];
   $('#nav').innerHTML=ROUTES.map(([h,l])=>`<a href="#/${h}" class="${h===cur[0]?'on':''}" ${h===cur[0]?'aria-current="page"':''}>${l}</a>`).join('');
-  $('#role').innerHTML=['student','parent'].map(k=>`<button class="${S.role===k?'on':''}" data-act="role" data-v="${k}">${k==='student'?'Student':'Parent'}</button>`).join('');
   const app=$('#app');app.style.animation='none';app.offsetHeight;app.style.animation='';
   app.innerHTML=V[cur[2]]();
   if(cur[2]==='planner'&&!S.tasks.review&&S.generated){S.tasks.review=true;save()}
@@ -603,7 +609,6 @@ const rerender=()=>{const y=scrollY;route();scrollTo(0,y)};
 /* ---------- Actions ---------- */
 const A={
  close:closeModal,
- role:(el)=>{S.role=el.dataset.v;save();rerender()},
  'sv-set':(el)=>{const k=el.dataset.k;S.profile[k]=isNaN(el.dataset.v)?el.dataset.v:+el.dataset.v;save();rerender()},
  'sv-tog':(el)=>{S.profile[el.dataset.k]=!S.profile[el.dataset.k];save();rerender()},
  'sv-int':(el)=>{const v=el.dataset.v,a=S.profile.interests;S.profile.interests=a.includes(v)?a.filter(x=>x!==v):[...a,v];save();rerender()},
@@ -622,7 +627,7 @@ const A={
  'f-lvhs':()=>{F.lvhs=!F.lvhs;rerender()},
  'f-clear':()=>{F={q:'',levels:[],subjects:[],grades:[],lvhs:false,tags:[],sort:'name'};rerender()},
  bm:(el)=>{const id=el.dataset.id;S.bookmarks=S.bookmarks.includes(id)?S.bookmarks.filter(x=>x!==id):[...S.bookmarks,id];save();el.textContent=S.bookmarks.includes(id)?'★':'☆'},
- detail:(el)=>{const x=byId[el.dataset.id];openModal(`<div class="row">${lvBadge(x.level)}<span class="tag">${esc(x.subject)}</span></div><h2 style="margin-top:10px">${esc(x.name)}</h2><p class="muted">${esc(x.description||'No description yet. (Backend: provide course.description.)')}</p><table class="tbl"><tr><td class="muted">Grades</td><td>${x.grades.join(', ')}</td></tr><tr><td class="muted">Credit</td><td>${fmt(x.credit)}</td></tr><tr><td class="muted">LVHS</td><td>${x.lvhs?'Available':'Not listed'}</td></tr><tr><td class="muted">Prerequisites</td><td>${x.prereq.length?x.prereq.map(g=>g.split('|').map(i=>esc(byId[i]?.name||i)).join(' or ')).join('; '):'None'}</td></tr><tr><td class="muted">Difficulty</td><td>${x.difficulty.map(esc).join(', ')||'—'}</td></tr><tr><td class="muted">Related interests</td><td>${x.interests.map(esc).join(', ')||'—'}</td></tr></table><div class="row" style="margin-top:16px"><button class="btn pri" data-act="addto" data-id="${x.id}">＋ Add to plan</button></div>`)},
+ detail:(el)=>{const x=byId[el.dataset.id];openModal(`<div class="row">${lvBadge(x.level)}<span class="tag">${esc(x.subject)}</span></div><h2 style="margin-top:10px">${esc(x.name)}</h2><p class="muted">${esc(x.description||'No description yet. (Backend: provide course.description.)')}</p><table class="tbl"><tr><td class="muted">Grades</td><td>${x.grades.join(', ')}</td></tr><tr><td class="muted">Credit</td><td>${fmt(x.credit)}</td></tr><tr><td class="muted">LVHS</td><td>${x.lvhs?'Available':'Not listed'}</td></tr><tr><td class="muted">Prerequisites</td><td>${x.prereq.length?x.prereq.map(g=>g.split('|').map(i=>esc(byId[i]?.name||i)).join(' or ')).join('; '):'None'}</td></tr><tr><td class="muted">Difficulty</td><td>${x.difficulty.map(esc).join(', ')||'—'}</td></tr><tr><td class="muted">Related interests</td><td>${x.interests.map(esc).join(', ')||'—'}</td></tr></table><div class="row" style="margin-top:16px"><button class="btn pri" data-act="addto" data-id="${x.id}">Add to plan</button></div>`)},
  addto:(el)=>{const x=byId[el.dataset.id];if(el.dataset.year)return A['add-to-year']({dataset:{id:x.id,y:el.dataset.year}});openModal(`<h2>Add “${esc(x.name)}”</h2><p class="muted">Which year?</p><div class="row">${YEARS.map(y=>`<button class="btn ${x.grades.includes(y)?'pri':''}" data-act="add-to-year" data-id="${x.id}" data-y="${y}">Grade ${y}</button>`).join('')}</div>`)},
  'add-to-year':(el)=>{const y=+el.dataset.y;S.plan[y]=S.plan[y]||[];S.plan[y].push({cid:el.dataset.id});S.generated=true;save();closeModal();toast(`Added to grade ${y}`);rerender()},
  'pick-year':(el)=>{openModal(pickerHtml(el.dataset.y));const q=$('#pq');q.oninput=()=>{$('#plist').innerHTML=pickerList(el.dataset.y,q.value)};q.focus()},
@@ -630,10 +635,6 @@ const A={
  print:()=>{S.tasks.print=true;save();print()},
  copyjson:()=>{const t=JSON.stringify({profile:{grade:S.profile.grade,interests:S.profile.interests},plan:S.plan},null,2);navigator.clipboard?.writeText(t).then(()=>toast('Plan JSON copied'),()=>toast('Copy failed','warn'))},
  task:(el)=>{S.tasks[el.dataset.k]=el.checked;save();rerender()},
- mklink:async()=>{const r=await API.createLink();S.parent.linkCode=r?.code||Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');save();rerender()},
- redeem:async()=>{const v=$('#lc').value.trim().toUpperCase();if(!v)return;const r=await API.redeemLink(v);if(API.remote()&&!r)return;if(!API.remote()&&v!==S.parent.linkCode)return toast('That code doesn’t match (demo: generate one in Student view first)','warn');S.parent.linked=true;S.tasks.parent=true;save();toast('Linked!');rerender()},
- approve:async()=>{S.parent.approved=!S.parent.approved;await API.approve(S.parent.approved);save();rerender()},
- comment:async()=>{const t=$('#pc').value.trim();if(!t)return;await API.postComment(t);S.parent.comments.push({text:t,at:Date.now()});save();toast('Comment sent');rerender()},
  article:(el)=>{const a=ARTICLES.find(x=>x.id===el.dataset.id);openModal(`<span class="tag">${esc(a.tag)}</span><h2 style="margin-top:10px">${esc(a.title)}</h2><div>${a.body}</div>`)},
  theme:(el)=>{S.settings.theme=el.dataset.v;applySettings();save();rerender()},
  density:(el)=>{S.settings.density=el.dataset.v;applySettings();save();rerender()},
