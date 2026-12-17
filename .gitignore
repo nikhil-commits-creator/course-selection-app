@@ -29,3 +29,7 @@ Thumbs.db
 
 # Local Claude settings
 .claude/settings.local.json
+.neon
+
+# Generated copy of courseindex.html
+/public/prototype/
