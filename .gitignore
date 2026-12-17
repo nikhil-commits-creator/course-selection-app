@@ -33,3 +33,6 @@ Thumbs.db
 
 # Generated copy of courseindex.html
 /public/prototype/
+
+.vercel
+.env*
