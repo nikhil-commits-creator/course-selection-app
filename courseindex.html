@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathPlanner — 4-Year High School Course Planner (Unofficial)</title>
+<meta name="description" content="Unofficial student project: build a 4-year high school course plan from a short survey.">
+<style>
+:root{--r:18px;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif}
+[data-theme=midnight]{--bg:#0a0b14;--bg2:#12142a;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--text:#eef0ff;--muted:#9aa0c7;--accent:#7c5cff;--accent2:#22d3ee;--border:rgba(255,255,255,.12);--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.45)}
+[data-theme=daylight]{--bg:#f4f6ff;--bg2:#e6ebff;--panel:rgba(255,255,255,.75);--panel2:#ffffff;--text:#151a3a;--muted:#5d6590;--accent:#4f46e5;--accent2:#0ea5e9;--border:rgba(20,30,90,.12);--good:#059669;--warn:#d97706;--bad:#e11d48;--shadow:0 20px 50px rgba(40,50,120,.15)}
+[data-theme=sunset]{--bg:#150a14;--bg2:#2a1020;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--text:#fff1ec;--muted:#d1a3a8;--accent:#ff6b4a;--accent2:#ffb347;--border:rgba(255,200,180,.16);--good:#4ade80;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.5)}
+[data-theme=forest]{--bg:#08130f;--bg2:#0f2219;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--text:#e9fff3;--muted:#8fb8a2;--accent:#2dd47a;--accent2:#b6f23a;--border:rgba(180,255,210,.14);--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.5)}
+[data-theme=ocean]{--bg:#06141f;--bg2:#0a2236;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--text:#e8f6ff;--muted:#8fb4cc;--accent:#2aa7ff;--accent2:#5eead4;--border:rgba(150,210,255,.16);--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--shadow:0 20px 60px rgba(0,0,0,.5)}
+[data-theme=contrast]{--bg:#000;--bg2:#000;--panel:#0d0d0d;--panel2:#1a1a1a;--text:#fff;--muted:#d0d0d0;--accent:#ffe600;--accent2:#00e5ff;--border:#fff;--good:#00ff85;--warn:#ffe600;--bad:#ff4d6d;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+body[data-density=compact]{font-size:14px}
+a{color:var(--accent2)}button,input,select,textarea{font:inherit;color:inherit}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 700px at 80% -10%,var(--bg2),transparent),var(--bg)}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:float 22s ease-in-out infinite}
+.aurora i:nth-child(1){background:var(--accent);left:-15vmax;top:-10vmax}
+.aurora i:nth-child(2){background:var(--accent2);right:-18vmax;top:25vh;animation-delay:-8s}
+.aurora i:nth-child(3){background:var(--accent);left:30vw;bottom:-30vmax;animation-delay:-14s;opacity:.18}
+[data-motion=off] .aurora i,[data-motion=off] *{animation:none!important;transition:none!important}
+@keyframes float{50%{transform:translate(6vmax,4vmax) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--border)}
+.top-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text);font-size:1.15rem}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 55%,transparent)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;transition:.2s}
+nav a:hover{color:var(--text);background:var(--panel)}nav a.on{color:var(--text);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--border)}
+.role{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:3px}
+.role button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700;font-size:.82rem}
+.role button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+main{max-width:1280px;margin:auto;padding:28px 20px 90px;animation:rise .5s both}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(2.2rem,5vw,4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.1rem}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:20px;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.btn{border:1px solid var(--border);background:var(--panel2);padding:10px 18px;border-radius:12px;cursor:pointer;font-weight:700;transition:.18s;display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--text)}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn.sm{padding:6px 11px;font-size:.82rem;border-radius:10px}.btn.ghost{background:none}.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--panel);cursor:pointer;font-weight:600;font-size:.88rem;transition:.15s;user-select:none}
+.chip:hover{border-color:var(--accent)}.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+.lv-Academic{background:#64748b33;color:#a8b4c8}.lv-KAP{background:#7c5cff33;color:#b5a2ff}.lv-AP{background:#f59e0b33;color:#fbbf24}.lv-Dual{background:#10b98133;color:#34d399}
+[data-theme=daylight] .lv-Academic{color:#475569}[data-theme=daylight] .lv-KAP{color:#5b3fe0}[data-theme=daylight] .lv-AP{color:#b45309}[data-theme=daylight] .lv-Dual{color:#047857}
+.tag{font-size:.72rem;padding:2px 8px;border-radius:8px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+input[type=text],input[type=search],input[type=number],select,textarea{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:11px 14px;outline:none;transition:.15s}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+label.f{display:block;font-weight:700;font-size:.85rem;margin:14px 0 6px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 20px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.top-in{flex-wrap:wrap}nav{margin-left:0}}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--border);font-size:.82rem;font-weight:700;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 12px var(--good)}
+.stack{position:relative;height:380px;perspective:900px}
+.stack .mc{position:absolute;width:78%;padding:16px;border-radius:18px;background:var(--panel2);border:1px solid var(--border);box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
+.stack .mc:nth-child(1){left:0;top:0;transform:rotate(-5deg)}.stack .mc:nth-child(2){right:0;top:120px;transform:rotate(4deg);animation-delay:-2s}.stack .mc:nth-child(3){left:8%;top:240px;transform:rotate(-2deg);animation-delay:-4s}
+@keyframes bob{50%{translate:0 -12px}}
+.big{font-size:2.3rem;font-weight:800;letter-spacing:-.04em}
+.steps{display:flex;gap:6px;margin-bottom:22px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--panel2);overflow:hidden;position:relative}
+.steps i.done::after,.steps i.cur::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}.steps i.cur::after{animation:fill .6s both}
+@keyframes fill{from{transform:scaleX(0);transform-origin:left}}
+.opt{border:2px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;background:var(--panel);transition:.18s;text-align:left}
+.opt:hover{transform:translateY(-3px);border-color:var(--accent)}.opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.opt b{display:block;font-size:1.05rem}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.side{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto}
+.course{display:flex;flex-direction:column;gap:8px;transition:.2s;animation:pop .35s both}
+.course:hover{transform:translateY(-4px);border-color:var(--accent)}
+.course h3{margin:0}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.year{min-height:320px;display:flex;flex-direction:column;gap:8px}
+.year.cur{outline:2px solid var(--accent)}
+.item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--border);animation:pop .3s both;cursor:grab}
+.item.taken{opacity:.7;border-style:dashed;cursor:default}
+.item.warn{border-color:var(--warn)}.item.drag{opacity:.4}
+.year.over{outline:2px dashed var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,var(--panel))}
+.item .n{flex:1;min-width:0;font-weight:700;font-size:.9rem;line-height:1.2}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:2px 6px;border-radius:8px}.x:hover{color:var(--bad);background:var(--panel)}
+.bar{height:9px;border-radius:9px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar.ok i{background:var(--good)}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--panel2) 0);display:grid;place-items:center;transition:.6s}
+.ring>div{width:92px;height:92px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1}
+.alert{padding:10px 14px;border-radius:12px;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);font-size:.88rem}
+.alert.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}.alert.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+#modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:18px}
+#modal.open{display:grid;animation:pop .2s both}
+#modal .box{width:min(860px,100%);max-height:90vh;overflow:auto;background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow);position:relative}
+[data-theme=daylight] #modal .box{background:#fff}
+.close{position:absolute;right:14px;top:14px}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:80;display:grid;gap:8px}
+.toast{padding:12px 18px;border-radius:14px;background:var(--bg2);border:1px solid var(--border);box-shadow:var(--shadow);animation:rise .3s both;font-weight:600}
+.toast.good{border-color:var(--good)}.toast.warn{border-color:var(--warn)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.tbl{width:100%;border-collapse:collapse}.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;font-size:.9rem}
+.sw{width:54px;height:36px;border-radius:12px;border:2px solid var(--border);cursor:pointer}
+.sw.on{outline:3px solid var(--accent);outline-offset:2px}
+.switch{position:relative;width:46px;height:26px;background:var(--panel2);border-radius:99px;border:1px solid var(--border);cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch.on{background:var(--accent)}.switch.on::after{left:22px;background:#fff}
+footer{max-width:1280px;margin:auto;padding:20px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border)}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media print{.top,footer,.aurora,.noprint,#toasts{display:none!important}body{background:#fff;color:#000}.card,.item{box-shadow:none;background:#fff;border-color:#999;color:#000}.muted{color:#444}main{padding:0}}
+</style>
+</head>
+<body data-theme="midnight">
+<a class="skip" href="#app">Skip to content</a>
+<div class="aurora"><i></i><i></i><i></i></div>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#/"><span class="logo">◆</span>PathPlanner</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="role" id="role" role="group" aria-label="Portal view"></div>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <b>Unofficial student project.</b> Not affiliated with Katy ISD or SchooLinks. Course data shown here is <u>sample data only</u> — always confirm requirements with your school counselor and the official course guide. Never enter anything you wouldn't want stored.
+</footer>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================================
+   PathPlanner frontend — single file, no build step.
+   Works fully offline with sample data (API mode "local").
+   Flip Settings → Backend → "Remote API" (or set window.PATHPLANNER_API)
+   to talk to the real backend described in BACKEND_PROMPT.md.
+   ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const YEARS=[9,10,11,12];
+const LEVELS=['Academic','KAP','AP','Dual'];
+const LV_RANK={Academic:0,KAP:1,AP:2,Dual:2};
+const LV_LABEL={Academic:'Academic',KAP:'KAP',AP:'AP',Dual:'Dual Credit'};
+const INTERESTS=['STEM','Engineering','Computer Science','Business','Health Science','Arts','Music','Theatre','Athletics','Law & Public Service','Education','Media & Journalism','Trades & Tech','Culinary','Agriculture','World Languages'];
+const DIFF_TAGS=['Heavy reading','Heavy writing','Heavy math','Lab-based','Project-based','Exam-prep (AP/Dual)','Performance','Hands-on'];
+
+/* ---------- Config that the backend can override via GET /api/config ---------- */
+let CONFIG={
+  totalCredits:26,
+  gpaBase:{Academic:4.0,KAP:4.5,AP:5.0,Dual:5.0}, // PLACEHOLDER weights — verify with official GPA policy
+  requirements:[
+    {key:'English',label:'English',need:4,subjects:['English']},
+    {key:'Math',label:'Mathematics',need:4,subjects:['Math']},
+    {key:'Science',label:'Science',need:4,subjects:['Science']},
+    {key:'Social Studies',label:'Social Studies',need:3,subjects:['Social Studies']},
+    {key:'LOTE',label:'World Languages',need:2,subjects:['World Languages']},
+    {key:'Fine Arts',label:'Fine Arts',need:1,subjects:['Fine Arts']},
+    {key:'PE',label:'Physical Education',need:1,subjects:['PE']},
+    {key:'Health',label:'Health',need:.5,subjects:['Health']},
+    {key:'Speech',label:'Speech',need:.5,subjects:['Speech']},
+  ],
+  launchDate:'2027-02-02'
+};
+
+/* ---------- Sample course catalog (PLACEHOLDER — backend replaces via GET /api/courses) ---------- */
+let COURSES=[];
+const c=(id,name,subject,level,grades,o={})=>COURSES.push({id,name,subject,level,grades,credit:o.credit??1,lvhs:!!o.lvhs,slot:o.slot||null,prereq:o.prereq||[],interests:o.int||[],difficulty:o.diff||[],description:o.d||''});
+// English
+c('ENG1A','English I','English','Academic',[9],{slot:'E1',lvhs:1,diff:['Heavy reading','Heavy writing'],d:'Foundations of literary analysis and composition.'});
+c('ENG1K','English I KAP','English','KAP',[9],{slot:'E1',diff:['Heavy reading','Heavy writing'],d:'Accelerated English with deeper analysis and writing volume.'});
+c('ENG2A','English II','English','Academic',[10],{slot:'E2',lvhs:1,prereq:['ENG1A|ENG1K'],diff:['Heavy reading','Heavy writing']});
+c('ENG2K','English II KAP','English','KAP',[10],{slot:'E2',prereq:['ENG1A|ENG1K'],diff:['Heavy reading','Heavy writing']});
+c('ENG3A','English III','English','Academic',[11],{slot:'E3',lvhs:1,prereq:['ENG2A|ENG2K']});
+c('ENG3P','AP English Language & Composition','English','AP',[11],{slot:'E3',prereq:['ENG2A|ENG2K'],diff:['Heavy reading','Heavy writing','Exam-prep (AP/Dual)'],int:['Law & Public Service','Media & Journalism']});
+c('ENG4A','English IV','English','Academic',[12],{slot:'E4',lvhs:1,prereq:['ENG3A|ENG3P']});
+c('ENG4P','AP English Literature & Composition','English','AP',[12],{slot:'E4',prereq:['ENG3A|ENG3P'],diff:['Heavy reading','Heavy writing','Exam-prep (AP/Dual)']});
+c('ENG4D','English Composition (Dual Credit)','English','Dual',[12],{slot:'E4',prereq:['ENG3A|ENG3P'],diff:['Heavy writing','Exam-prep (AP/Dual)'],d:'College English credit through a partner college.'});
+// Math
+c('ALG1A','Algebra I','Math','Academic',[8,9],{slot:'M1',lvhs:1,diff:['Heavy math']});
+c('ALG1K','Algebra I KAP','Math','KAP',[8,9],{slot:'M1',diff:['Heavy math']});
+c('GEOA','Geometry','Math','Academic',[9,10],{slot:'M2',lvhs:1,prereq:['ALG1A|ALG1K'],diff:['Heavy math']});
+c('GEOK','Geometry KAP','Math','KAP',[9,10],{slot:'M2',prereq:['ALG1A|ALG1K'],diff:['Heavy math']});
+c('ALG2A','Algebra II','Math','Academic',[10,11],{slot:'M3',lvhs:1,prereq:['GEOA|GEOK'],diff:['Heavy math']});
+c('ALG2K','Algebra II KAP','Math','KAP',[10,11],{slot:'M3',prereq:['GEOA|GEOK'],diff:['Heavy math']});
+c('PREA','Precalculus','Math','Academic',[11,12],{slot:'M4',prereq:['ALG2A|ALG2K'],diff:['Heavy math'],int:['STEM','Engineering']});
+c('PREK','Precalculus KAP','Math','KAP',[11,12],{slot:'M4',prereq:['ALG2A|ALG2K'],diff:['Heavy math'],int:['STEM','Engineering']});
+c('CALP','AP Calculus AB','Math','AP',[12],{slot:'M5',prereq:['PREA|PREK'],diff:['Heavy math','Exam-prep (AP/Dual)'],int:['STEM','Engineering']});
+c('STAP','AP Statistics','Math','AP',[11,12],{slot:'M5',prereq:['ALG2A|ALG2K'],diff:['Heavy math','Exam-prep (AP/Dual)'],int:['STEM','Business','Health Science']});
+c('MATD','College Algebra (Dual Credit)','Math','Dual',[12],{slot:'M5',prereq:['ALG2A|ALG2K'],diff:['Heavy math','Exam-prep (AP/Dual)']});
+c('MMOD','Mathematical Models w/ Applications','Math','Academic',[11,12],{slot:'M5',prereq:['ALG2A|ALG2K'],diff:['Project-based']});
+// Science
+c('BIOA','Biology','Science','Academic',[9],{slot:'S1',lvhs:1,diff:['Lab-based']});
+c('BIOK','Biology KAP','Science','KAP',[9],{slot:'S1',diff:['Lab-based','Heavy reading']});
+c('CHEA','Chemistry','Science','Academic',[10],{slot:'S2',lvhs:1,prereq:['BIOA|BIOK'],diff:['Lab-based','Heavy math']});
+c('CHEK','Chemistry KAP','Science','KAP',[10],{slot:'S2',prereq:['BIOA|BIOK'],diff:['Lab-based','Heavy math']});
+c('PHYA','Physics','Science','Academic',[11],{slot:'S3',lvhs:1,prereq:['CHEA|CHEK'],diff:['Lab-based','Heavy math'],int:['Engineering','STEM']});
+c('PHYK','Physics KAP','Science','KAP',[11],{slot:'S3',prereq:['CHEA|CHEK'],diff:['Lab-based','Heavy math'],int:['Engineering','STEM']});
+c('PHYP','AP Physics 1','Science','AP',[10,11],{slot:'S3',prereq:['CHEA|CHEK'],diff:['Lab-based','Heavy math','Exam-prep (AP/Dual)'],int:['Engineering','STEM']});
+c('APHA','Anatomy & Physiology','Science','Academic',[11,12],{slot:'S4',prereq:['BIOA|BIOK'],diff:['Lab-based'],int:['Health Science']});
+c('ENVA','Environmental Systems','Science','Academic',[11,12],{slot:'S4',prereq:['BIOA|BIOK'],diff:['Lab-based']});
+c('BIOP','AP Biology','Science','AP',[11,12],{slot:'S4',prereq:['CHEA|CHEK'],diff:['Lab-based','Heavy reading','Exam-prep (AP/Dual)'],int:['Health Science','STEM']});
+c('CHEP','AP Chemistry','Science','AP',[11,12],{slot:'S4',prereq:['CHEA|CHEK'],diff:['Lab-based','Heavy math','Exam-prep (AP/Dual)'],int:['STEM','Health Science','Engineering']});
+// Social Studies
+c('GEOGA','World Geography','Social Studies','Academic',[9],{slot:'C1',lvhs:1});
+c('GEOGK','World Geography KAP','Social Studies','KAP',[9],{slot:'C1',diff:['Heavy reading']});
+c('APHG','AP Human Geography','Social Studies','AP',[9],{slot:'C1',diff:['Heavy reading','Exam-prep (AP/Dual)']});
+c('WHA','World History','Social Studies','Academic',[10],{slot:'C2',lvhs:1});
+c('WHK','World History KAP','Social Studies','KAP',[10],{slot:'C2',diff:['Heavy reading','Heavy writing']});
+c('APWH','AP World History: Modern','Social Studies','AP',[10],{slot:'C2',diff:['Heavy reading','Heavy writing','Exam-prep (AP/Dual)']});
+c('USHA','U.S. History','Social Studies','Academic',[11],{slot:'C3',lvhs:1});
+c('USHK','U.S. History KAP','Social Studies','KAP',[11],{slot:'C3',diff:['Heavy reading','Heavy writing']});
+c('APUS','AP U.S. History','Social Studies','AP',[11],{slot:'C3',diff:['Heavy reading','Heavy writing','Exam-prep (AP/Dual)'],int:['Law & Public Service']});
+c('GOVA','U.S. Government & Economics','Social Studies','Academic',[12],{slot:'C4',lvhs:1});
+c('APGO','AP U.S. Government & Politics','Social Studies','AP',[12],{slot:'C4',diff:['Heavy reading','Exam-prep (AP/Dual)'],int:['Law & Public Service']});
+c('GOVD','Government (Dual Credit)','Social Studies','Dual',[12],{slot:'C4',diff:['Exam-prep (AP/Dual)'],int:['Law & Public Service']});
+// World Languages
+c('SPA1','Spanish I','World Languages','Academic',[9,10,11],{slot:'L1',lvhs:1,int:['World Languages']});
+c('SPA2','Spanish II','World Languages','Academic',[10,11,12],{slot:'L2',prereq:['SPA1'],int:['World Languages']});
+c('SPA3','Spanish III KAP','World Languages','KAP',[11,12],{slot:'L3',prereq:['SPA2'],int:['World Languages']});
+c('FRE1','French I','World Languages','Academic',[9,10,11],{slot:'L1',int:['World Languages']});
+c('FRE2','French II','World Languages','Academic',[10,11,12],{slot:'L2',prereq:['FRE1'],int:['World Languages']});
+c('ASL1','American Sign Language I','World Languages','Academic',[9,10,11],{slot:'L1',int:['World Languages','Health Science','Education']});
+c('ASL2','American Sign Language II','World Languages','Academic',[10,11,12],{slot:'L2',prereq:['ASL1'],int:['World Languages','Health Science','Education']});
+// PE / Health / Speech
+c('PEFIT','Foundations of Personal Fitness','PE','Academic',[9,10],{slot:'PE',lvhs:1,diff:['Hands-on']});
+c('ATHL','Athletics (Team Sport)','PE','Academic',[9,10,11,12],{credit:1,int:['Athletics'],diff:['Performance'],d:'Sport-specific training and competition period.'});
+c('HLTH','Health','Health','Academic',[9,10,11,12],{slot:'H',credit:.5,lvhs:1});
+c('SPCH','Professional Communications (Speech)','Speech','Academic',[9,10,11,12],{slot:'SP',credit:.5,int:['Business','Law & Public Service','Media & Journalism']});
+// Fine Arts
+c('ART1','Art I','Fine Arts','Academic',[9,10,11,12],{slot:'FA',int:['Arts'],diff:['Project-based']});
+c('BND1','Band I','Fine Arts','Academic',[9,10,11,12],{slot:'FA',int:['Music'],diff:['Performance']});
+c('CHR1','Choir I','Fine Arts','Academic',[9,10,11,12],{slot:'FA',int:['Music'],diff:['Performance']});
+c('TH1','Theatre Arts I','Fine Arts','Academic',[9,10,11,12],{slot:'FA',int:['Theatre'],diff:['Performance']});
+c('DMED','Digital Media','Fine Arts','Academic',[9,10,11,12],{slot:'FA',int:['Media & Journalism','Arts'],diff:['Project-based']});
+// Electives / CTE
+c('CSP','AP Computer Science Principles','Electives','AP',[9,10,11,12],{int:['Computer Science','STEM'],diff:['Project-based','Exam-prep (AP/Dual)']});
+c('CSA','AP Computer Science A','Electives','AP',[10,11,12],{prereq:['CSP|WEB|ALG1A|ALG1K'],int:['Computer Science','STEM'],diff:['Heavy math','Exam-prep (AP/Dual)']});
+c('WEB','Web Technologies','Electives','Academic',[9,10,11,12],{lvhs:1,int:['Computer Science','Media & Journalism'],diff:['Project-based']});
+c('ROB1','Robotics I','Electives','Academic',[9,10,11,12],{int:['Engineering','STEM','Computer Science'],diff:['Hands-on','Project-based']});
+c('ROB2','Robotics II','Electives','KAP',[10,11,12],{prereq:['ROB1'],int:['Engineering','STEM'],diff:['Hands-on','Project-based']});
+c('PAE','Principles of Applied Engineering','Electives','Academic',[9,10],{int:['Engineering','Trades & Tech'],diff:['Hands-on']});
+c('EDP','Engineering Design & Presentation','Electives','KAP',[10,11,12],{prereq:['PAE|ROB1'],int:['Engineering'],diff:['Project-based']});
+c('PBM','Principles of Business, Marketing & Finance','Electives','Academic',[9,10,11],{lvhs:1,int:['Business']});
+c('ACC1','Accounting I','Electives','Academic',[10,11,12],{lvhs:1,int:['Business'],diff:['Heavy math']});
+c('MKT','Marketing','Electives','Academic',[10,11,12],{int:['Business','Media & Journalism']});
+c('BUSD','Business Principles (Dual Credit)','Electives','Dual',[11,12],{int:['Business'],diff:['Exam-prep (AP/Dual)']});
+c('PHS','Principles of Health Science','Electives','Academic',[9,10],{int:['Health Science']});
+c('MTRM','Medical Terminology','Electives','Academic',[10,11,12],{prereq:['PHS'],int:['Health Science']});
+c('PSY','AP Psychology','Electives','AP',[10,11,12],{int:['Health Science','Education','Law & Public Service'],diff:['Heavy reading','Exam-prep (AP/Dual)']});
+c('PSYD','Psychology (Dual Credit)','Electives','Dual',[11,12],{int:['Health Science','Education'],diff:['Exam-prep (AP/Dual)']});
+c('LAW1','Principles of Law, Public Safety & Corrections','Electives','Academic',[9,10,11],{int:['Law & Public Service']});
+c('EDT','Instructional Practices (Education & Training)','Electives','Academic',[10,11,12],{int:['Education']});
+c('JRN','Journalism / Yearbook','Electives','Academic',[9,10,11,12],{int:['Media & Journalism'],diff:['Heavy writing','Project-based']});
+c('CUL','Culinary Arts I','Electives','Academic',[9,10,11,12],{int:['Culinary'],diff:['Hands-on']});
+c('AGS','Agricultural Science','Electives','Academic',[9,10,11],{int:['Agriculture'],diff:['Hands-on']});
+c('AUT','Automotive Technology I','Electives','Academic',[10,11,12],{int:['Trades & Tech'],diff:['Hands-on']});
+c('WLD','Welding I','Electives','Academic',[10,11,12],{int:['Trades & Tech'],diff:['Hands-on']});
+c('ARTH','AP Art History','Electives','AP',[10,11,12],{int:['Arts'],diff:['Heavy reading','Exam-prep (AP/Dual)']});
+c('MACP','AP Macroeconomics','Electives','AP',[11,12],{int:['Business','Law & Public Service'],diff:['Exam-prep (AP/Dual)']});
+c('SEM','AP Seminar','Electives','AP',[10,11],{diff:['Heavy reading','Heavy writing','Exam-prep (AP/Dual)']});
+let byId={};const reindex=()=>{byId=Object.fromEntries(COURSES.map(x=>[x.id,x]))};reindex();
+
+/* ---------- Advice articles (placeholders; backend can serve its own via GET /api/articles) ---------- */
+let ARTICLES=[
+ {id:'a1',title:'How many AP / KAP classes is the right number?',tag:'Rigor',read:4,body:'<p>There is no magic number. A good rule: pick the classes where you are genuinely curious or aiming for a career path, and keep other subjects at a level where you can still sleep, eat and have a life.</p><p>Try the <b>“2–2–2” check</b>: for each year, name two classes that will stretch you, two that you expect to be steady, and two that restore your energy (arts, athletics, an elective you love). If every slot is a stretch, consider dropping one level in a subject that is not central to your goals.</p><p>Remember that colleges look at rigor <i>in context</i> — what your school offers and what you chose from it.</p>'},
+ {id:'a2',title:'GPA vs. rigor: how to think about the trade-off',tag:'GPA',read:5,body:'<p>Weighted grade points reward harder classes, but a C in an AP class can still hurt more than an A in a regular class helps. Use the planner’s projected GPA box to test scenarios, then ask: <b>can I realistically earn at least a B in every class on this list?</b></p><p>If the answer is no, move the least important subject down a level. You can often move back up later.</p>'},
+ {id:'a3',title:'Dual credit 101',tag:'Dual Credit',read:3,body:'<p>Dual-credit courses can earn college and high-school credit at once. Ask your counselor about eligibility testing, costs, transfer rules for the colleges you are considering, and deadlines.</p><p>Not every college accepts every dual-credit course, so check your target schools’ credit policies before counting on it.</p>'},
+ {id:'a4',title:'Picking electives that actually help you',tag:'Electives',read:3,body:'<p>Use electives to <b>test</b> a career before you commit. Try one class in an area you are curious about each year. Stack related classes (for example Principles → Level II → Practicum) so that by senior year you have a story to tell on applications.</p>'},
+ {id:'a5',title:'Talking to your parents about your plan',tag:'Family',read:3,body:'<p>Bring the plan, not just a wish list. Show the graduation progress bar, explain why each stretch class is on there, and be honest about workload. Use the Parent portal to share a read-only view so they can leave comments.</p>'},
+ {id:'a6',title:'What if I change my mind?',tag:'Planning',read:2,body:'<p>Plans change — that is normal. Prerequisites are what limit you, so the planner warns you when a swap breaks a chain. Review your plan every spring before course-request season and meet with your counselor to confirm it.</p>'}
+];
+
+/* ---------- State ---------- */
+const KEY='pathplanner.v1';
+const defaults=()=>({
+  profile:{name:'',grade:9,interests:[],gpaPriority:3,rigor:2,lote:'SPA',athletics:false,lvhs:false,periods:7,previous:[]},
+  plan:{ms:[],9:[],10:[],11:[],12:[]},generated:false,
+  settings:{theme:'midnight',density:'cozy',motion:'on',expected:'A',apiMode:(window.PATHPLANNER_API?'remote':'local'),apiBase:window.PATHPLANNER_API||'/api'},
+  role:'student',bookmarks:[],tasks:{},
+  parent:{linkCode:null,linked:false,comments:[],approved:false}
+});
+let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x){const d=defaults();return {...d,...x,profile:{...d.profile,...x.profile},settings:{...d.settings,...x.settings},parent:{...d.parent,...x.parent}}}}catch(e){}return defaults()})();
+let saveT;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>API.savePlan(),600)};
+
+/* ---------- API adapter ----------
+   Every call returns null in local mode. In remote mode failures fall back to local data silently (with a toast). */
+const API={
+  remote:()=>S.settings.apiMode==='remote',
+  async req(method,path,body){
+    if(!this.remote())return null;
+    try{
+      const r=await fetch(S.settings.apiBase+path,{method,headers:{'Content-Type':'application/json'},credentials:'include',body:body?JSON.stringify(body):undefined});
+      if(!r.ok)throw new Error(r.status);
+      return r.status===204?{}:await r.json();
+    }catch(e){toast('Backend unreachable — working locally','warn');return null}
+  },
+  async bootstrap(){
+    const [cfg,cs,ar,me]=await Promise.all([this.req('GET','/config'),this.req('GET','/courses'),this.req('GET','/articles'),this.req('GET','/me')]);
+    if(cfg)CONFIG={...CONFIG,...cfg};
+    if(cs?.courses?.length){COURSES=cs.courses;reindex()}
+    if(ar?.articles?.length)ARTICLES=ar.articles;
+    if(me?.profile){S.profile={...S.profile,...me.profile};if(me.plan)S.plan=me.plan;S.generated=!!me.generated;if(me.parent)S.parent={...S.parent,...me.parent}}
+  },
+  savePlan(){return this.req('PUT','/plan',{profile:S.profile,plan:S.plan,generated:S.generated})},
+  generate(){return this.req('POST','/plan/generate',{profile:S.profile})},   // optional: server-side generator
+  createLink(){return this.req('POST','/parent/link-code')},
+  redeemLink(code){return this.req('POST','/parent/link',{code})},
+  getParentView(){return this.req('GET','/parent/plan')},
+  postComment(text){return this.req('POST','/parent/comments',{text})},
+  approve(v){return this.req('PUT','/parent/approval',{approved:v})},
+  deleteMyData(){return this.req('DELETE','/me')}
+};
+
+/* ---------- Helpers ---------- */
+const itemCourse=it=>it.cid&&byId[it.cid]?byId[it.cid]:{id:it.cid||'custom',name:it.name||'Custom course',subject:it.subject||'Electives',level:it.level||'Academic',grades:[9,10,11,12],credit:it.credit??1,slot:null,prereq:[],interests:[],difficulty:[],custom:true};
+const allItems=(p=S.plan)=>['ms',...YEARS].flatMap(y=>(p[y]||[]).map(it=>({...it,year:y})));
+const credits=(items)=>items.reduce((a,i)=>a+(+itemCourse(i).credit||0),0);
+const fmt=n=>Number.isInteger(n)?n:n.toFixed(1);
+function reqKey(co){const s=co.subject;return s}
+function reqProgress(plan=S.plan){
+  const items=allItems(plan);
+  const rows=CONFIG.requirements.map(r=>{const have=items.filter(i=>r.subjects.includes(itemCourse(i).subject)).reduce((a,i)=>a+(+itemCourse(i).credit),0);return{...r,have}});
+  const used=rows.reduce((a,r)=>a+Math.min(r.have,r.need),0);
+  const total=credits(items);
+  return{rows,total,elec:Math.max(0,total-used),need:CONFIG.totalCredits};
+}
+function prereqMet(co,year,plan){
+  if(!co.prereq?.length)return true;
+  const before=new Set(['ms',...YEARS.filter(y=>y<year)].flatMap(y=>(plan[y]||[]).map(i=>i.cid)));
+  return co.prereq.every(g=>g.split('|').some(id=>before.has(id)));
+}
+function validate(plan=S.plan){
+  const w=[];const seen={};const slotSeen={};
+  YEARS.forEach(y=>{
+    const items=plan[y]||[];
+    if(items.length>S.profile.periods)w.push({year:y,lvl:'warn',msg:`Year ${y} has ${items.length} classes — more than your ${S.profile.periods} periods.`});
+    if(y>=S.profile.grade&&items.length<S.profile.periods-1&&S.generated)w.push({year:y,lvl:'info',msg:`Year ${y} has open periods (${items.length}/${S.profile.periods}).`});
+    items.forEach(it=>{
+      const co=itemCourse(it);if(co.custom)return;
+      if(seen[co.id]&&co.id!=='ATHL')w.push({year:y,id:co.id,lvl:'bad',msg:`${co.name} appears more than once.`});seen[co.id]=1;
+      if(co.slot&&!['FA','L1','L2','L3','PE','H','SP'].includes(co.slot)){if(slotSeen[co.slot])w.push({year:y,id:co.id,lvl:'warn',msg:`${co.name} and ${slotSeen[co.slot]} fill the same course sequence slot.`});slotSeen[co.slot]=co.name}
+      if(!co.grades.includes(y)&&!it.taken)w.push({year:y,id:co.id,lvl:'warn',msg:`${co.name} is normally offered in grade ${co.grades.join('/')} (not ${y}).`});
+      if(!it.taken&&!prereqMet(co,y,plan))w.push({year:y,id:co.id,lvl:'bad',msg:`${co.name} needs a prerequisite first (${co.prereq.map(g=>g.split('|').map(i=>byId[i]?.name||i).join(' or ')).join('; ')}).`});
+    });
+  });
+  const p=reqProgress(plan);
+  p.rows.forEach(r=>{if(S.generated&&r.have<r.need)w.push({lvl:'info',msg:`${r.label}: ${fmt(r.have)}/${fmt(r.need)} credits so far.`})});
+  return w;
+}
+function gpa(plan=S.plan){
+  const exp={A:4,B:3,C:2}[S.settings.expected];const items=allItems(plan).filter(i=>!i.taken||true);
+  let pts=0,cr=0;
+  items.forEach(i=>{const co=itemCourse(i);const base=CONFIG.gpaBase[co.level]??4;const letter=i.letter?{A:4,B:3,C:2,D:1,F:0}[i.letter.toUpperCase()[0]]:exp;const p=Math.max(0,base-(4-letter));if(co.credit>0&&co.subject!=='PE'){pts+=p*co.credit;cr+=co.credit}});
+  return cr?pts/cr:0;
+}
+function rigorScore(plan=S.plan){
+  const items=allItems(plan).filter(i=>i.cid&&byId[i.cid]);if(!items.length)return 0;
+  const hard=items.filter(i=>LV_RANK[byId[i.cid].level]>=1).length;
+  const ap=items.filter(i=>LV_RANK[byId[i.cid].level]>=2).length;
+  return clamp(Math.round((hard*1+ap*1.2)/items.length*60),0,100);
+}
+
+/* ---------- Plan generator (rules-based; same logic can live on the server) ---------- */
+function generatePlan(){
+  const p=S.profile;const g=clamp(+p.grade,9,12);const P=+p.periods||7;
+  const plan={ms:[],9:[],10:[],11:[],12:[]};
+  p.previous.forEach(x=>{const y=x.year==='ms'?'ms':+x.year;if(plan[y])plan[y].push({cid:x.cid||null,name:x.name,credit:x.credit,taken:true,letter:x.letter})});
+  const done=new Set(allItems(plan).map(i=>i.cid).filter(Boolean));
+  const doneSlots=new Set([...done].map(id=>byId[id]?.slot).filter(Boolean));
+  const base={1:0,2:.6,3:1.2,4:2}[p.rigor]??0.6;
+  const adj=p.gpaPriority>=4?-.6:p.gpaPriority<=2?.4:0;
+  const subjInt={Math:['STEM','Engineering','Computer Science','Business'],Science:['STEM','Engineering','Health Science','Agriculture'],English:['Law & Public Service','Media & Journalism','Education'],'Social Studies':['Law & Public Service','Business','Education']};
+  const target=s=>clamp(base+adj+((subjInt[s]||[]).some(i=>p.interests.includes(i))?.7:0),0,2);
+  const place=(co,y)=>{plan[y].push({cid:co.id});done.add(co.id);if(co.slot)doneSlots.add(co.slot)};
+  const best=(slot,y,subject)=>{
+    let opts=COURSES.filter(x=>x.slot===slot&&!done.has(x.id)&&prereqMet(x,y,plan));
+    const inGrade=opts.filter(x=>x.grades.includes(y));if(inGrade.length)opts=inGrade;
+    if(!opts.length)return null;
+    const t=target(subject);
+    const interestBoost=x=>x.interests.filter(i=>p.interests.includes(i)).length*.35;
+    const lv=x=>p.lvhs&&x.lvhs?.15:0;
+    return opts.sort((a,b)=>(Math.abs(LV_RANK[a.level]-t)-interestBoost(a)-lv(a))-(Math.abs(LV_RANK[b.level]-t)-interestBoost(b)-lv(b)))[0];
+  };
+  const ladder=(slots,subject,fixed)=>{
+    const rem=slots.filter(s=>!doneSlots.has(s));
+    if(fixed){slots.forEach((s,i)=>{const y=9+i;if(y<g||doneSlots.has(s))return;const co=best(s,y,subject);if(co)place(co,y)});return}
+    let years=YEARS.filter(y=>y>=g);
+    let seq=rem.slice();
+    while(seq.length>years.length&&seq.length>0)seq.pop(); // drop the capstone that doesn't fit
+    seq.forEach((s,i)=>{const y=years[i];const co=best(s,y,subject);if(co)place(co,y)});
+  };
+  ladder(['E1','E2','E3','E4'],'English',true);
+  ladder(['C1','C2','C3','C4'],'Social Studies',true);
+  ladder(['M1','M2','M3','M4','M5'],'Math',false);
+  ladder(['S1','S2','S3','S4'],'Science',false);
+  // required singles
+  const y1=Math.max(g,9);const yn=n=>Math.min(12,y1+n);
+  const single=(slot,y,pick)=>{if(doneSlots.has(slot))return;const opts=COURSES.filter(x=>x.slot===slot&&!done.has(x.id)&&prereqMet(x,y,plan));const co=pick?pick(opts):opts[0];if(co)place(co,y)};
+  single('PE',y1,o=>o[0]);
+  single('H',yn(1),o=>o[0]);
+  const lang={SPA:['SPA1','SPA2'],FRE:['FRE1','FRE2'],ASL:['ASL1','ASL2']}[p.lote]||['SPA1','SPA2'];
+  if(![...done].some(id=>byId[id]?.slot==='L1'||byId[id]?.slot==='L2')){if(!done.has(lang[0]))place(byId[lang[0]],y1);}
+  if(!doneSlots.has('L2')&&done.has(lang[0])){const y=Math.min(12,Math.max(y1,Math.max(...YEARS.filter(yy=>plan[yy].some(i=>i.cid===lang[0])))+1));if(prereqMet(byId[lang[1]],y,plan))place(byId[lang[1]],y)}
+  if(!doneSlots.has('FA')){const fa=COURSES.filter(x=>x.slot==='FA');const pick=fa.find(x=>x.interests.some(i=>p.interests.includes(i)))||fa[0];place(pick,yn(1))}
+  single('SP',yn(2));
+  // interest score for electives
+  const score=x=>x.interests.filter(i=>p.interests.includes(i)).length*3+(p.lvhs&&x.lvhs?1:0)+(LV_RANK[x.level]>=1&&p.rigor>=3?1:0)-(LV_RANK[x.level]>=2&&p.rigor<=1?3:0)-(LV_RANK[x.level]>=2&&p.gpaPriority>=5?1:0);
+  const pool=()=>COURSES.filter(x=>!done.has(x.id)&&!x.slot&&x.id!=='ATHL').sort((a,b)=>score(b)-score(a));
+  // athletics each year
+  if(p.athletics)YEARS.filter(y=>y>=g).forEach(y=>{if(plan[y].length<P)plan[y].push({cid:'ATHL'})});
+  YEARS.filter(y=>y>=g).forEach(y=>{
+    let guard=0;
+    while(plan[y].length<P&&guard++<30){
+      const cand=pool().find(x=>x.grades.includes(y)&&prereqMet(x,y,plan)&&(score(x)>0||guard>6));
+      const fallback=pool().find(x=>x.grades.includes(y)&&prereqMet(x,y,plan));
+      const co=cand||fallback;if(!co)break;place(co,y);
+    }
+  });
+  S.plan=plan;S.generated=true;S.tasks.survey=true;save();
+}
+
+/* ---------- UI utilities ---------- */
+function toast(msg,kind='good'){const t=document.createElement('div');t.className='toast '+kind;t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
+function openModal(html){const m=$('#modal');m.innerHTML=`<div class="box"><button class="btn sm close" data-act="close" aria-label="Close">✕</button>${html}</div>`;m.classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open');$('#modal').innerHTML=''}
+function confetti(){
+  if(S.settings.motion==='off')return;
+  const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#7c5cff','#22d3ee','#fbbf24','#34d399','#fb7185'];
+  const ps=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:Math.random()*-14-3,s:4+Math.random()*6,c:cols[Math.random()*5|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+  let f=0;(function step(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)})();
+}
+const applySettings=()=>{document.body.dataset.theme=S.settings.theme;document.body.dataset.density=S.settings.density;document.body.dataset.motion=S.settings.motion};
+const lvBadge=l=>`<span class="badge lv-${l}">${LV_LABEL[l]}</span>`;
+const THEMES=[['midnight','Midnight'],['daylight','Daylight'],['sunset','Sunset'],['forest','Forest'],['ocean','Ocean'],['contrast','High contrast']];
+
+/* ---------- Views ---------- */
+const V={};
+V.home=()=>{
+  const prog=reqProgress();const days=Math.max(0,Math.ceil((new Date(CONFIG.launchDate)-new Date())/864e5));
+  return `
+  <section class="hero">
+   <div>
+    <span class="pill"><span class="dot"></span> Free · Unofficial · Student-built</span>
+    <h1 style="margin-top:16px">Plan all <span class="grad">four years</span> in five minutes.</h1>
+    <p class="muted" style="font-size:1.15rem;max-width:34em">Answer a short survey about your grade, interests, GPA goals and how hard you want to push. Get a smart first draft of your 4-year plan — then drag, swap and tweak until it’s yours.</p>
+    <div class="row" style="margin-top:22px">
+      <a class="btn pri" href="#/survey">${S.generated?'Retake survey':'Start the survey'} →</a>
+      <a class="btn" href="#/catalog">Browse courses</a>
+      ${S.generated?'<a class="btn" href="#/planner">Open my plan</a>':''}
+    </div>
+    <div class="row muted small" style="margin-top:22px;gap:22px"><span>⏱ ~5 min</span><span>🔒 Stored on your device by default</span><span>🚀 Launching in ${days} days</span></div>
+   </div>
+   <div class="stack" aria-hidden="true">
+     <div class="mc"><span class="badge lv-AP">AP</span> <b>AP Biology</b><div class="muted small">Lab-based · Exam-prep</div><div class="bar" style="margin-top:10px"><i style="width:82%"></i></div></div>
+     <div class="mc"><span class="badge lv-KAP">KAP</span> <b>Algebra II KAP</b><div class="muted small">Heavy math · Grade 10/11</div><div class="bar" style="margin-top:10px"><i style="width:56%"></i></div></div>
+     <div class="mc"><span class="badge lv-Dual">Dual Credit</span> <b>Government (Dual)</b><div class="muted small">College credit · Grade 12</div><div class="bar" style="margin-top:10px"><i style="width:34%"></i></div></div>
+   </div>
+  </section>
+  <section class="grid g3" style="margin-top:30px">
+   ${[['🧭','Smart survey','Grade, interests, GPA priority and rigor shape every pick.'],['📚','Searchable catalog','Filter by level, subject, grade, LVHS availability and difficulty tags.'],['🧩','Drag-and-drop planner','Prerequisite checks, credit tracking and a live GPA estimate.'],['👨‍👩‍👧','Parent portal','A read-only view with comments and approval. No account sharing.'],['🎨','Themes','Six themes including high-contrast and a calm light mode.'],['🖨️','Print / export','One clean page to bring to your counselor meeting.']].map(([i,t,d])=>`<div class="card"><div class="big">${i}</div><h3>${t}</h3><p class="muted small" style="margin:0">${d}</p></div>`).join('')}
+  </section>
+  ${S.generated?`<section class="card" style="margin-top:22px"><div class="row"><div class="ring" style="--p:${Math.min(100,prog.total/prog.need*100)}"><div>${fmt(prog.total)}<small class="muted">/${prog.need}</small></div></div><div class="sp"><h3>Welcome back${S.profile.name?', '+esc(S.profile.name):''}</h3><p class="muted">Your plan has ${fmt(prog.total)} of ${prog.need} planned credits and a projected GPA of ${gpa().toFixed(2)}.</p><a class="btn pri sm" href="#/planner">Continue editing</a></div></div></section>`:''}`;
+};
+
+/* Survey */
+let sv={step:0};
+const SV_STEPS=['You','Interests','Priorities','Preferences','History','Review'];
+V.survey=()=>{
+  const p=S.profile;const n=SV_STEPS.length;
+  const head=`<div class="steps">${SV_STEPS.map((s,i)=>`<i class="${i<sv.step?'done':i===sv.step?'cur':''}" title="${s}"></i>`).join('')}</div><div class="muted small">Step ${sv.step+1} of ${n} · ${SV_STEPS[sv.step]}</div>`;
+  let body='';
+  if(sv.step===0)body=`<h2>Let’s start with you</h2><label class="f" for="svn">First name or nickname (optional — please don’t use a full name)</label><input id="svn" type="text" maxlength="30" value="${esc(p.name)}" data-bind="name" autocomplete="off">
+    <label class="f">What grade will you be in next year?</label><div class="grid g4">${YEARS.map(y=>`<button class="opt ${p.grade==y?'on':''}" data-act="sv-set" data-k="grade" data-v="${y}"><b>${y}th grade</b><span class="muted small">${['Incoming freshman','Sophomore','Junior','Senior'][y-9]}</span></button>`).join('')}</div>`;
+  if(sv.step===1)body=`<h2>What are you into?</h2><p class="muted">Pick everything that sounds interesting — these steer electives and where we add extra rigor.</p><div class="row" style="gap:10px">${INTERESTS.map(i=>`<span class="chip ${p.interests.includes(i)?'on':''}" tabindex="0" role="button" data-act="sv-int" data-v="${esc(i)}">${esc(i)}</span>`).join('')}</div>`;
+  if(sv.step===2){const R=[['Foundation','Mostly Academic. Lowest workload.'],['Balanced','KAP in a few subjects you care about.'],['Challenging','KAP across core, AP where you’re interested.'],['Maximum','AP / Dual Credit wherever possible.']];
+    body=`<h2>How do you want to balance things?</h2><label class="f">How much do you want to protect your GPA?  <b id="gpl" class="grad">${['','Not a priority','Somewhat','Balanced','Important','Top priority'][p.gpaPriority]}</b></label><input type="range" min="1" max="5" value="${p.gpaPriority}" data-range="gpaPriority"><div class="row muted small"><span>Rigor first</span><span class="sp"></span><span>GPA first</span></div>
+    <label class="f">Course rigor</label><div class="grid g4">${R.map((r,i)=>`<button class="opt ${p.rigor==i+1?'on':''}" data-act="sv-set" data-k="rigor" data-v="${i+1}"><b>${r[0]}</b><span class="muted small">${r[1]}</span></button>`).join('')}</div>`}
+  if(sv.step===3)body=`<h2>A few preferences</h2><label class="f">Language other than English</label><div class="row">${[['SPA','Spanish'],['FRE','French'],['ASL','Sign Language']].map(([k,l])=>`<span class="chip ${p.lote===k?'on':''}" data-act="sv-set" data-k="lote" data-v="${k}">${l}</span>`).join('')}</div>
+    <label class="f">Classes per day</label><div class="row">${[6,7,8].map(k=>`<span class="chip ${p.periods==k?'on':''}" data-act="sv-set" data-k="periods" data-v="${k}">${k} periods</span>`).join('')}</div>
+    <div class="row" style="margin-top:20px"><div class="switch ${p.athletics?'on':''}" data-act="sv-tog" data-k="athletics" role="switch" tabindex="0" aria-checked="${p.athletics}"></div><div><b>I play a school sport</b><div class="muted small">Adds an athletics period each year</div></div></div>
+    <div class="row" style="margin-top:14px"><div class="switch ${p.lvhs?'on':''}" data-act="sv-tog" data-k="lvhs" role="switch" tabindex="0" aria-checked="${p.lvhs}"></div><div><b>Prefer LVHS-available courses</b><div class="muted small">Boosts classes flagged as available through LVHS</div></div></div>`;
+  if(sv.step===4)body=`<h2>Classes you’ve already taken</h2><p class="muted">Anything from middle school (like Algebra I) or earlier high-school years. Skip if you’re an incoming 9th grader with nothing to add. Transcript paste is coming later.</p>
+    <div class="grid g2"><div><label class="f">Pick from the catalog</label><select id="pvc"><option value="">Choose a course…</option>${COURSES.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
+    <div><label class="f">…or type a custom course</label><input id="pvn" type="text" placeholder="e.g. Pre-AP Art" maxlength="60"></div>
+    <div><label class="f">When did you take it?</label><select id="pvy"><option value="ms">Middle school</option>${YEARS.map(y=>`<option value="${y}">Grade ${y}</option>`).join('')}</select></div>
+    <div><label class="f">Final grade (optional)</label><select id="pvl"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div></div>
+    <button class="btn" style="margin-top:14px" data-act="sv-prev-add">＋ Add course</button>
+    <div style="margin-top:16px">${p.previous.length?`<table class="tbl"><tr><th>Course</th><th>When</th><th>Grade</th><th></th></tr>${p.previous.map((x,i)=>`<tr><td>${esc(x.cid?byId[x.cid]?.name:x.name)}</td><td>${x.year==='ms'?'Middle school':'Gr '+x.year}</td><td>${x.letter||'—'}</td><td><button class="x" data-act="sv-prev-del" data-i="${i}" aria-label="Remove">✕</button></td></tr>`).join('')}</table>`:'<div class="muted small">Nothing added yet.</div>'}</div>`;
+  if(sv.step===5)body=`<h2>Ready to build your plan</h2><div class="grid g2"><div class="card"><h3>Summary</h3><table class="tbl"><tr><td class="muted">Name</td><td>${esc(p.name)||'—'}</td></tr><tr><td class="muted">Grade</td><td>${p.grade}</td></tr><tr><td class="muted">Interests</td><td>${p.interests.map(esc).join(', ')||'—'}</td></tr><tr><td class="muted">GPA priority</td><td>${p.gpaPriority}/5</td></tr><tr><td class="muted">Rigor</td><td>${['','Foundation','Balanced','Challenging','Maximum'][p.rigor]}</td></tr><tr><td class="muted">Periods</td><td>${p.periods}</td></tr><tr><td class="muted">Previous classes</td><td>${p.previous.length}</td></tr></table></div>
+    <div class="card"><h3>What happens next</h3><p class="muted">We’ll draft all four years — core sequences, graduation requirements and electives that match what you picked. You can then edit anything. <b>It’s a starting point, not an official plan.</b></p>${S.generated?'<div class="alert">This replaces your current plan.</div>':''}</div></div>`;
+  return `<div class="card" style="max-width:860px;margin:auto">${head}<div style="margin-top:14px;animation:rise .35s both" id="svbody">${body}</div>
+   <div class="row" style="margin-top:26px"><button class="btn" data-act="sv-back" ${sv.step===0?'disabled':''}>← Back</button><span class="sp"></span>${sv.step<n-1?`<button class="btn pri" data-act="sv-next">Next →</button>`:`<button class="btn pri" data-act="sv-gen">✨ Generate my plan</button>`}</div></div>`;
+};
+
+/* Catalog */
+let F={q:'',levels:[],subjects:[],grades:[],lvhs:false,tags:[],sort:'name',pick:null};
+const SUBJECTS=()=>[...new Set(COURSES.map(x=>x.subject))];
+const filterCourses=()=>COURSES.filter(x=>{
+  if(F.q&&!(x.name+' '+x.description+' '+x.interests.join(' ')).toLowerCase().includes(F.q.toLowerCase()))return false;
+  if(F.levels.length&&!F.levels.includes(x.level))return false;
+  if(F.subjects.length&&!F.subjects.includes(x.subject))return false;
+  if(F.grades.length&&!F.grades.some(g=>x.grades.includes(g)))return false;
+  if(F.lvhs&&!x.lvhs)return false;
+  if(F.tags.length&&!F.tags.every(t=>x.difficulty.includes(t)))return false;
+  return true;
+}).sort((a,b)=>F.sort==='level'?LV_RANK[b.level]-LV_RANK[a.level]||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
+const courseCard=(x,pick)=>{const inPlan=allItems().some(i=>i.cid===x.id);return `<article class="card course" aria-label="${esc(x.name)}">
+  <div class="row" style="gap:8px">${lvBadge(x.level)}<span class="tag">${esc(x.subject)}</span>${x.lvhs?'<span class="tag" title="Available through LVHS">LVHS</span>':''}<span class="sp"></span><button class="x" data-act="bm" data-id="${x.id}" aria-label="Bookmark" title="Bookmark">${S.bookmarks.includes(x.id)?'★':'☆'}</button></div>
+  <h3>${esc(x.name)}</h3>
+  <div class="muted small">Grade ${x.grades.join(', ')} · ${fmt(x.credit)} credit${x.credit===1?'':'s'}</div>
+  ${x.difficulty.length?`<div class="row" style="gap:6px">${x.difficulty.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:auto"><button class="btn sm" data-act="detail" data-id="${x.id}">Details</button><button class="btn sm ${inPlan?'':'pri'}" data-act="addto" data-id="${x.id}" ${pick?`data-year="${pick}"`:''}>${inPlan?'In plan ✓':'＋ Add'}</button></div></article>`};
+V.catalog=()=>`<h2>Course catalog</h2><p class="muted">Sample data — confirm everything with the official course guide.</p>
+ <div class="layout"><aside class="card side" aria-label="Filters">
+  <label class="f" for="fq" style="margin-top:0">Search</label><input id="fq" type="search" placeholder="Name, topic, interest…" value="${esc(F.q)}">
+  <label class="f">Level</label><div class="row" style="gap:6px">${LEVELS.map(l=>`<span class="chip ${F.levels.includes(l)?'on':''}" data-act="f-tog" data-k="levels" data-v="${l}">${LV_LABEL[l]}</span>`).join('')}</div>
+  <label class="f">Grade</label><div class="row" style="gap:6px">${YEARS.map(y=>`<span class="chip ${F.grades.includes(y)?'on':''}" data-act="f-tog" data-k="grades" data-v="${y}">${y}</span>`).join('')}</div>
+  <label class="f">Subject</label><div class="row" style="gap:6px">${SUBJECTS().map(s=>`<span class="chip ${F.subjects.includes(s)?'on':''}" data-act="f-tog" data-k="subjects" data-v="${esc(s)}">${esc(s)}</span>`).join('')}</div>
+  <label class="f">Difficulty tags</label><div class="row" style="gap:6px">${DIFF_TAGS.map(s=>`<span class="chip ${F.tags.includes(s)?'on':''}" data-act="f-tog" data-k="tags" data-v="${esc(s)}">${esc(s)}</span>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><div class="switch ${F.lvhs?'on':''}" data-act="f-lvhs" role="switch" tabindex="0" aria-checked="${F.lvhs}"></div><b class="small">LVHS available only</b></div>
+  <label class="f">Sort</label><select id="fs"><option value="name" ${F.sort==='name'?'selected':''}>Name</option><option value="level" ${F.sort==='level'?'selected':''}>Highest rigor first</option></select>
+  <button class="btn sm ghost" style="margin-top:14px" data-act="f-clear">Clear filters</button>
+ </aside><section><div class="muted small" id="fcount" style="margin-bottom:10px"></div><div class="grid g3" id="clist"></div></section></div>`;
+function paintCatalog(){const l=filterCourses();const el=$('#clist');if(!el)return;$('#fcount').textContent=`${l.length} course${l.length===1?'':'s'}`;el.innerHTML=l.map(x=>courseCard(x)).join('')||'<div class="card">No courses match those filters.</div>'}
+
+/* Planner */
+V.planner=()=>{
+  if(!S.generated&&!allItems().length)return `<div class="card" style="text-align:center;max-width:620px;margin:40px auto"><div class="big">🧩</div><h2>No plan yet</h2><p class="muted">Take the 5-minute survey to generate a first draft, or build one from scratch in the catalog.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#/survey">Take the survey</a><button class="btn" data-act="blank">Start blank</button></div></div>`;
+  const prog=reqProgress(),warns=validate(),g=gpa(),r=rigorScore();
+  const readonly=S.role==='parent';
+  const cols=(S.plan.ms.length?['ms']:[]).concat(YEARS);
+  return `<div class="row noprint" style="margin-bottom:14px"><div><h2 style="margin:0">${S.profile.name?esc(S.profile.name)+'’s ':''}4-year plan</h2><div class="muted small">${readonly?'Read-only parent view':'Drag classes between years · click ✕ to remove'}</div></div><span class="sp"></span>${readonly?'':`<button class="btn sm" data-act="regen">↻ Regenerate</button>`}<button class="btn sm" data-act="print">🖨 Print</button><button class="btn sm" data-act="copyjson">⧉ Export JSON</button></div>
+  <div class="grid g4" style="margin-bottom:16px">
+   <div class="card row"><div class="ring" style="--p:${Math.min(100,prog.total/prog.need*100)}"><div>${fmt(prog.total)}<small class="muted">/${prog.need}</small></div></div><div><b>Credits</b><div class="muted small">${fmt(prog.elec)} elective</div></div></div>
+   <div class="card"><div class="muted small">Projected GPA (weighted)</div><div class="big grad">${g.toFixed(2)}</div><div class="muted small">if you earn mostly ${S.settings.expected}s</div></div>
+   <div class="card"><div class="muted small">Rigor meter</div><div class="big">${r}<small class="muted">/100</small></div><div class="bar"><i style="width:${r}%"></i></div></div>
+   <div class="card"><div class="muted small">Plan health</div><div class="big">${warns.filter(w=>w.lvl==='bad').length?'⚠️':warns.filter(w=>w.lvl==='warn').length?'🟡':'✅'}</div><div class="muted small">${warns.filter(w=>w.lvl!=='info').length} issue(s)</div></div>
+  </div>
+  <div class="years">${cols.map(y=>{const items=S.plan[y]||[];const cr=credits(items);const cur=y===S.profile.grade;
+   return `<section class="card year ${cur?'cur':''}" data-year="${y}" aria-label="${y==='ms'?'Middle school':'Grade '+y}"><div class="row"><h3 style="margin:0">${y==='ms'?'Middle school':'Grade '+y}</h3>${cur?'<span class="tag">current</span>':''}<span class="sp"></span><span class="muted small">${fmt(cr)} cr · ${items.length}${y!=='ms'?'/'+S.profile.periods:''}</span></div>
+   ${items.map((it,i)=>{const co=itemCourse(it);const w=warns.find(w=>w.id===co.id&&w.year===y&&w.lvl!=='info');
+     return `<div class="item ${it.taken?'taken':''} ${w?'warn':''}" ${it.taken||readonly?'':'draggable="true"'} data-y="${y}" data-i="${i}" title="${w?esc(w.msg):''}">${lvBadge(co.level)}<div class="n">${esc(co.name)}${it.taken?`<div class="muted small">taken${it.letter?' · '+it.letter:''}</div>`:''}${w?`<div class="small" style="color:var(--warn)">⚠ ${esc(w.msg)}</div>`:''}</div>${readonly?'':`<button class="x" data-act="rm" data-y="${y}" data-i="${i}" aria-label="Remove ${esc(co.name)}">✕</button>`}</div>`}).join('')}
+   ${readonly||y==='ms'?'':`<button class="btn sm ghost" data-act="pick-year" data-y="${y}" style="margin-top:auto">＋ Add a class</button>`}</section>`}).join('')}</div>
+  <div class="grid g2" style="margin-top:16px">
+   <section class="card"><h3>Graduation progress <span class="muted small">(placeholder rules — verify)</span></h3>${prog.rows.map(r=>`<div style="margin:10px 0"><div class="row small"><b>${esc(r.label)}</b><span class="sp"></span><span class="muted">${fmt(Math.min(r.have,r.need))}/${fmt(r.need)}</span></div><div class="bar ${r.have>=r.need?'ok':''}"><i style="width:${Math.min(100,r.have/r.need*100)}%"></i></div></div>`).join('')}
+    <div style="margin:10px 0"><div class="row small"><b>Electives</b><span class="sp"></span><span class="muted">${fmt(prog.elec)}</span></div></div></section>
+   <section class="card"><h3>Things to check</h3><div class="grid" style="gap:8px">${warns.length?warns.slice(0,14).map(w=>`<div class="alert ${w.lvl==='bad'?'bad':''}">${w.lvl==='bad'?'⛔':w.lvl==='warn'?'⚠️':'ℹ️'} ${esc(w.msg)}</div>`).join(''):'<div class="alert good">Looks great — no issues found. 🎉</div>'}</div></section></div>`;
+};
+function pickerHtml(y){
+  const l=COURSES.filter(x=>x.grades.includes(+y));
+  return `<h2>Add a class to Grade ${y}</h2><input id="pq" type="search" placeholder="Search grade ${y} courses…" autofocus><div id="plist" class="grid g2" style="margin-top:14px;max-height:55vh;overflow:auto">${pickerList(y,'')}</div>`;
+}
+const pickerList=(y,q)=>COURSES.filter(x=>x.grades.includes(+y)&&(!q||(x.name+x.subject).toLowerCase().includes(q.toLowerCase()))).map(x=>`<div class="card row" style="padding:12px">${lvBadge(x.level)}<div class="sp"><b class="small">${esc(x.name)}</b><div class="muted small">${esc(x.subject)} · ${fmt(x.credit)} cr</div></div><button class="btn sm pri" data-act="add-to-year" data-id="${x.id}" data-y="${y}">Add</button></div>`).join('')||'<div class="muted">No matches.</div>';
+
+/* Portal */
+V.portal=()=>{
+  const parent=S.role==='parent';
+  const tasks=[['survey','Complete the survey',S.generated],['review','Review your plan',S.tasks.review],['print','Print or export your plan',S.tasks.print],['parent','Share with a parent / guardian',S.parent.linked],['approved','Get parent approval',S.parent.approved],['counselor','Meet your counselor to confirm',S.tasks.counselor]];
+  if(!parent)return `<h2>Student portal</h2><div class="grid g2">
+   <section class="card"><h3>Your checklist</h3>${tasks.map(([k,t,d])=>`<label class="row" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer"><input type="checkbox" data-act="task" data-k="${k}" ${d?'checked':''} ${['survey','parent','approved'].includes(k)?'disabled':''}> <span style="${d?'text-decoration:line-through;opacity:.6':''}">${t}</span></label>`).join('')}
+    <div class="bar" style="margin-top:14px"><i style="width:${tasks.filter(t=>t[2]).length/tasks.length*100}%"></i></div></section>
+   <section class="card"><h3>Link a parent / guardian</h3>${S.parent.linked?'<div class="alert good">Linked. Switch to <b>Parent</b> view (top right) to preview what they see.</div>':`<p class="muted small">Generate a one-time code and give it to your parent. They enter it in the Parent view. They only get <b>read-only</b> access to your plan.</p>${S.parent.linkCode?`<div class="big grad" style="letter-spacing:.2em">${S.parent.linkCode}</div><div class="muted small">Expires in 24 hours.</div>`:'<button class="btn pri" data-act="mklink">Generate link code</button>'}`}
+   </section>
+   <section class="card"><h3>Comments from your parent</h3>${S.parent.comments.length?S.parent.comments.map(c=>`<div class="alert" style="margin:6px 0">💬 ${esc(c.text)} <span class="muted small">· ${new Date(c.at).toLocaleDateString()}</span></div>`).join(''):'<div class="muted">No comments yet.</div>'}</section>
+   <section class="card"><h3>Key dates</h3><p class="muted small">Course request deadlines vary by school. Check your campus counselor’s calendar.</p><table class="tbl"><tr><td>Course requests open</td><td class="muted">— (add your campus date)</td></tr><tr><td>Schedule change window</td><td class="muted">— (add your campus date)</td></tr></table></section></div>`;
+  return `<h2>Parent portal</h2>${!S.parent.linked?`<div class="card" style="max-width:520px"><h3>Enter your student’s link code</h3><div class="row"><input id="lc" type="text" maxlength="8" placeholder="e.g. K7M2QX" style="text-transform:uppercase;letter-spacing:.2em"><button class="btn pri" data-act="redeem">Link</button></div><p class="muted small">Ask your student to generate a code under Student portal → Link a parent.</p></div>`:`<div class="grid g2"><section class="card"><h3>Overview</h3><table class="tbl"><tr><td class="muted">Student</td><td>${esc(S.profile.name)||'—'}</td></tr><tr><td class="muted">Grade</td><td>${S.profile.grade}</td></tr><tr><td class="muted">Planned credits</td><td>${fmt(reqProgress().total)}/${CONFIG.totalCredits}</td></tr><tr><td class="muted">Projected GPA</td><td>${gpa().toFixed(2)}</td></tr><tr><td class="muted">Rigor</td><td>${rigorScore()}/100</td></tr></table><a class="btn pri sm" href="#/planner" style="margin-top:12px">View full plan</a></section>
+   <section class="card"><h3>Approval</h3><div class="row"><div class="switch ${S.parent.approved?'on':''}" data-act="approve" role="switch" tabindex="0" aria-checked="${S.parent.approved}"></div><b>${S.parent.approved?'You approved this plan':'Approve this plan'}</b></div><label class="f">Leave a comment</label><textarea id="pc" rows="3" maxlength="400" placeholder="Questions, concerns, ideas…"></textarea><button class="btn sm" style="margin-top:10px" data-act="comment">Send comment</button>
+   ${S.parent.comments.map(c=>`<div class="alert" style="margin:8px 0">${esc(c.text)}</div>`).join('')}</section></div>`}`;
+};
+
+V.advice=()=>`<h2>Advice</h2><p class="muted">Short, practical reads. Not official guidance.</p><div class="grid g3">${ARTICLES.map(a=>`<article class="card course"><span class="tag" style="align-self:flex-start">${esc(a.tag)}</span><h3>${esc(a.title)}</h3><div class="muted small">${a.read} min read</div><button class="btn sm" style="margin-top:auto;align-self:flex-start" data-act="article" data-id="${a.id}">Read →</button></article>`).join('')}</div>`;
+
+V.settings=()=>`<h2>Settings</h2><div class="grid g2">
+ <section class="card"><h3>Theme</h3><div class="row">${THEMES.map(([k,l])=>`<div style="text-align:center"><div class="sw ${S.settings.theme===k?'on':''}" data-act="theme" data-v="${k}" tabindex="0" role="button" aria-label="${l}" style="background:linear-gradient(135deg,${{midnight:'#7c5cff,#0a0b14',daylight:'#4f46e5,#f4f6ff',sunset:'#ff6b4a,#150a14',forest:'#2dd47a,#08130f',ocean:'#2aa7ff,#06141f',contrast:'#ffe600,#000'}[k]})"></div><div class="small muted">${l}</div></div>`).join('')}</div>
+  <label class="f">Density</label><div class="row">${['cozy','compact'].map(d=>`<span class="chip ${S.settings.density===d?'on':''}" data-act="density" data-v="${d}">${d}</span>`).join('')}</div>
+  <div class="row" style="margin-top:18px"><div class="switch ${S.settings.motion==='off'?'on':''}" data-act="motion" role="switch" tabindex="0" aria-checked="${S.settings.motion==='off'}"></div><b>Reduce motion</b></div></section>
+ <section class="card"><h3>GPA estimate</h3><label class="f">I expect to earn mostly…</label><div class="row">${['A','B','C'].map(k=>`<span class="chip ${S.settings.expected===k?'on':''}" data-act="expected" data-v="${k}">${k}s</span>`).join('')}</div><p class="muted small">Weights per level are placeholders (${LEVELS.map(l=>l+' '+CONFIG.gpaBase[l]).join(', ')}). The backend can override them via /api/config.</p></section>
+ <section class="card"><h3>Backend</h3><div class="row">${[['local','Local only'],['remote','Remote API']].map(([k,l])=>`<span class="chip ${S.settings.apiMode===k?'on':''}" data-act="apimode" data-v="${k}">${l}</span>`).join('')}</div><label class="f" for="apib">API base URL</label><input id="apib" type="text" value="${esc(S.settings.apiBase)}"><button class="btn sm" style="margin-top:10px" data-act="apisave">Save &amp; reconnect</button><p class="muted small">Local mode keeps everything in this browser. Remote mode uses the endpoints in BACKEND_PROMPT.md.</p></section>
+ <section class="card"><h3>Your data</h3><p class="muted small">Delete everything stored in this browser${API.remote()?' and on the server':''}.</p><button class="btn danger" data-act="wipe">Delete all my data</button></section></div>`;
+
+/* ---------- Router ---------- */
+const ROUTES=[['','Home','home'],['survey','Survey','survey'],['catalog','Catalog','catalog'],['planner','Planner','planner'],['portal','Portal','portal'],['advice','Advice','advice'],['settings','Settings','settings']];
+function route(){
+  const r=(location.hash.replace(/^#\/?/,'')||'').split('?')[0];
+  const cur=ROUTES.find(x=>x[0]===r)||ROUTES[0];
+  $('#nav').innerHTML=ROUTES.map(([h,l])=>`<a href="#/${h}" class="${h===cur[0]?'on':''}" ${h===cur[0]?'aria-current="page"':''}>${l}</a>`).join('');
+  $('#role').innerHTML=['student','parent'].map(k=>`<button class="${S.role===k?'on':''}" data-act="role" data-v="${k}">${k==='student'?'Student':'Parent'}</button>`).join('');
+  const app=$('#app');app.style.animation='none';app.offsetHeight;app.style.animation='';
+  app.innerHTML=V[cur[2]]();
+  if(cur[2]==='planner'&&!S.tasks.review&&S.generated){S.tasks.review=true;save()}
+  if(cur[2]==='catalog')paintCatalog();
+  scrollTo(0,0);
+}
+const rerender=()=>{const y=scrollY;route();scrollTo(0,y)};
+
+/* ---------- Actions ---------- */
+const A={
+ close:closeModal,
+ role:(el)=>{S.role=el.dataset.v;save();rerender()},
+ 'sv-set':(el)=>{const k=el.dataset.k;S.profile[k]=isNaN(el.dataset.v)?el.dataset.v:+el.dataset.v;save();rerender()},
+ 'sv-tog':(el)=>{S.profile[el.dataset.k]=!S.profile[el.dataset.k];save();rerender()},
+ 'sv-int':(el)=>{const v=el.dataset.v,a=S.profile.interests;S.profile.interests=a.includes(v)?a.filter(x=>x!==v):[...a,v];save();rerender()},
+ 'sv-next':()=>{sv.step=Math.min(SV_STEPS.length-1,sv.step+1);rerender()},
+ 'sv-back':()=>{sv.step=Math.max(0,sv.step-1);rerender()},
+ 'sv-prev-add':()=>{const cid=$('#pvc').value,name=$('#pvn').value.trim();if(!cid&&!name)return toast('Pick a course or type a name','warn');const co=cid?byId[cid]:null;S.profile.previous.push({cid:cid||null,name:co?co.name:name,credit:co?co.credit:1,year:$('#pvy').value,letter:$('#pvl').value});save();rerender()},
+ 'sv-prev-del':(el)=>{S.profile.previous.splice(+el.dataset.i,1);save();rerender()},
+ 'sv-gen':async()=>{
+   const srv=await API.generate();
+   if(srv?.plan){S.plan=srv.plan;S.generated=true;S.tasks.survey=true;save()}else generatePlan();
+   confetti();toast('Your plan is ready!');location.hash='#/planner';
+ },
+ regen:()=>{if(confirm('Regenerate from your survey answers? This replaces your current plan.')){generatePlan();confetti();rerender()}},
+ blank:()=>{S.generated=true;S.plan={ms:[],9:[],10:[],11:[],12:[]};save();rerender()},
+ 'f-tog':(el)=>{const k=el.dataset.k;let v=el.dataset.v;if(k==='grades')v=+v;F[k]=F[k].includes(v)?F[k].filter(x=>x!==v):[...F[k],v];rerender()},
+ 'f-lvhs':()=>{F.lvhs=!F.lvhs;rerender()},
+ 'f-clear':()=>{F={q:'',levels:[],subjects:[],grades:[],lvhs:false,tags:[],sort:'name'};rerender()},
+ bm:(el)=>{const id=el.dataset.id;S.bookmarks=S.bookmarks.includes(id)?S.bookmarks.filter(x=>x!==id):[...S.bookmarks,id];save();el.textContent=S.bookmarks.includes(id)?'★':'☆'},
+ detail:(el)=>{const x=byId[el.dataset.id];openModal(`<div class="row">${lvBadge(x.level)}<span class="tag">${esc(x.subject)}</span></div><h2 style="margin-top:10px">${esc(x.name)}</h2><p class="muted">${esc(x.description||'No description yet. (Backend: provide course.description.)')}</p><table class="tbl"><tr><td class="muted">Grades</td><td>${x.grades.join(', ')}</td></tr><tr><td class="muted">Credit</td><td>${fmt(x.credit)}</td></tr><tr><td class="muted">LVHS</td><td>${x.lvhs?'Available':'Not listed'}</td></tr><tr><td class="muted">Prerequisites</td><td>${x.prereq.length?x.prereq.map(g=>g.split('|').map(i=>esc(byId[i]?.name||i)).join(' or ')).join('; '):'None'}</td></tr><tr><td class="muted">Difficulty</td><td>${x.difficulty.map(esc).join(', ')||'—'}</td></tr><tr><td class="muted">Related interests</td><td>${x.interests.map(esc).join(', ')||'—'}</td></tr></table><div class="row" style="margin-top:16px"><button class="btn pri" data-act="addto" data-id="${x.id}">＋ Add to plan</button></div>`)},
+ addto:(el)=>{const x=byId[el.dataset.id];if(el.dataset.year)return A['add-to-year']({dataset:{id:x.id,y:el.dataset.year}});openModal(`<h2>Add “${esc(x.name)}”</h2><p class="muted">Which year?</p><div class="row">${YEARS.map(y=>`<button class="btn ${x.grades.includes(y)?'pri':''}" data-act="add-to-year" data-id="${x.id}" data-y="${y}">Grade ${y}</button>`).join('')}</div>`)},
+ 'add-to-year':(el)=>{const y=+el.dataset.y;S.plan[y]=S.plan[y]||[];S.plan[y].push({cid:el.dataset.id});S.generated=true;save();closeModal();toast(`Added to grade ${y}`);rerender()},
+ 'pick-year':(el)=>{openModal(pickerHtml(el.dataset.y));const q=$('#pq');q.oninput=()=>{$('#plist').innerHTML=pickerList(el.dataset.y,q.value)};q.focus()},
+ rm:(el)=>{S.plan[el.dataset.y].splice(+el.dataset.i,1);save();rerender()},
+ print:()=>{S.tasks.print=true;save();print()},
+ copyjson:()=>{const t=JSON.stringify({profile:{grade:S.profile.grade,interests:S.profile.interests},plan:S.plan},null,2);navigator.clipboard?.writeText(t).then(()=>toast('Plan JSON copied'),()=>toast('Copy failed','warn'))},
+ task:(el)=>{S.tasks[el.dataset.k]=el.checked;save();rerender()},
+ mklink:async()=>{const r=await API.createLink();S.parent.linkCode=r?.code||Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');save();rerender()},
+ redeem:async()=>{const v=$('#lc').value.trim().toUpperCase();if(!v)return;const r=await API.redeemLink(v);if(API.remote()&&!r)return;if(!API.remote()&&v!==S.parent.linkCode)return toast('That code doesn’t match (demo: generate one in Student view first)','warn');S.parent.linked=true;S.tasks.parent=true;save();toast('Linked!');rerender()},
+ approve:async()=>{S.parent.approved=!S.parent.approved;await API.approve(S.parent.approved);save();rerender()},
+ comment:async()=>{const t=$('#pc').value.trim();if(!t)return;await API.postComment(t);S.parent.comments.push({text:t,at:Date.now()});save();toast('Comment sent');rerender()},
+ article:(el)=>{const a=ARTICLES.find(x=>x.id===el.dataset.id);openModal(`<span class="tag">${esc(a.tag)}</span><h2 style="margin-top:10px">${esc(a.title)}</h2><div>${a.body}</div>`)},
+ theme:(el)=>{S.settings.theme=el.dataset.v;applySettings();save();rerender()},
+ density:(el)=>{S.settings.density=el.dataset.v;applySettings();save();rerender()},
+ motion:()=>{S.settings.motion=S.settings.motion==='off'?'on':'off';applySettings();save();rerender()},
+ expected:(el)=>{S.settings.expected=el.dataset.v;save();rerender()},
+ apimode:(el)=>{S.settings.apiMode=el.dataset.v;save();rerender()},
+ apisave:async()=>{S.settings.apiBase=$('#apib').value.trim()||'/api';save();await API.bootstrap();toast('Settings saved');rerender()},
+ wipe:async()=>{if(!confirm('Delete all your data? This cannot be undone.'))return;await API.deleteMyData();localStorage.removeItem(KEY);S=defaults();sv={step:0};applySettings();toast('All data deleted');location.hash='#/';rerender()}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){if(a.tagName==='INPUT')return;A[a.dataset.act](a,e)}else if(e.target.id==='modal')closeModal()});
+document.addEventListener('change',e=>{const a=e.target.closest('[data-act]');if(a&&a.tagName==='INPUT'&&A[a.dataset.act])A[a.dataset.act](a,e);if(e.target.id==='fs'){F.sort=e.target.value;paintCatalog()}});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='fq'){F.q=t.value;paintCatalog()}
+  if(t.dataset.bind){S.profile[t.dataset.bind]=t.value;save()}
+  if(t.dataset.range){S.profile[t.dataset.range]=+t.value;save();const l=$('#gpl');if(l)l.textContent=['','Not a priority','Somewhat','Balanced','Important','Top priority'][+t.value]}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button],[role=switch]')){e.preventDefault();e.target.click()}
+});
+/* drag & drop between years */
+let drag=null;
+document.addEventListener('dragstart',e=>{const it=e.target.closest?.('.item[draggable]');if(!it)return;drag={y:it.dataset.y,i:+it.dataset.i};it.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')});
+document.addEventListener('dragend',e=>{$$('.drag').forEach(x=>x.classList.remove('drag'));$$('.over').forEach(x=>x.classList.remove('over'));drag=null});
+document.addEventListener('dragover',e=>{const y=e.target.closest?.('.year');if(y&&drag){e.preventDefault();$$('.over').forEach(x=>x!==y&&x.classList.remove('over'));if(y.dataset.year!=='ms')y.classList.add('over')}});
+document.addEventListener('drop',e=>{const y=e.target.closest?.('.year');if(!y||!drag)return;e.preventDefault();const to=y.dataset.year;if(to==='ms'||to===drag.y)return;const [it]=S.plan[drag.y].splice(drag.i,1);S.plan[to].push(it);save();rerender()});
+window.addEventListener('hashchange',route);
+
+/* ---------- Boot ---------- */
+applySettings();
+route();
+API.bootstrap().then(()=>{applySettings();route()});
+</script>
+</body>
+</html>
