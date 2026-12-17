@@ -15,7 +15,7 @@ Unofficial 4-year course planner for Katy ISD high schoolers (grades 9-12). Plan
 ## Rules
 - Never commit secrets, `.env*` (except `.env.example`), transcripts, student data or catalog PDFs. Put private files in `private/` (git ignores it).
 - Course levels are only ACA, KAP, AP, DC. GPA points: AP and KAP 5.0, DC 4.5, ACA 4.0; each letter grade down is minus 1.0; a failed course earns no credit; GPA is per semester.
-- Parents and students can both view and edit a plan; there is no approval step.
+- Student accounts only: there is no parent portal or parent role.
 - Transcript text is parsed in the browser and never stored or sent to an AI service (Gemini's terms forbid apps used by under-18s).
 - `cacheComponents` is on: read the session or request data only inside a `<Suspense>` boundary, and do not export `dynamic`.
 - Check the session in every route handler and server action; do not rely on the redirect alone.

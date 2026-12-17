@@ -10,7 +10,7 @@ This is an unofficial student project. It is not affiliated with Katy ISD or Sch
 - Previous courses entered by hand (transcript paste later)
 - Course catalog with filters: level (Academic, KAP, Dual Credit, AP), subject, grade level, LVHS availability and difficulty tags
 - 4-year planner with editing
-- Student and parent portals
+- Student accounts
 - Advice articles, settings and themes
 
 ## Tech stack

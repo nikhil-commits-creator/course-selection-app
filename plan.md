@@ -25,10 +25,8 @@
 - GPA scale: AP and KAP 5.0, DC 4.5, ACA 4.0; each letter down is minus 1.0; failed courses earn no credit.
 
 ## Accounts
-- Student portal and parent portal, email and password through Neon Auth.
-- Parent links with an invite code from the student.
-- Parents can view and edit the plan; there is no approval step.
-- Both can edit, so the last save wins and we show who changed it and when.
+- Student accounts only, email and password through Neon Auth. No parent portal (dropped Dec 17, 2026).
+- A parent who wants to see a plan can use the student's screen or the printable plan.
 - Collect little: no student ID or transcript text stored; delete-account and a privacy page.
 
 ## Transcript paste (later)
